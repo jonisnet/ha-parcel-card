@@ -120,6 +120,7 @@ Normally the card generates sensor entity IDs automatically from `type` and `use
 | `elta_courier` | ELTA Courier | [ha-parcel-integrations/ha-elta-courier](https://github.com/ha-parcel-integrations/ha-elta-courier) | — | — | ✅ |
 | `emile` | eMile | [ha-parcel-integrations/ha-emile](https://github.com/ha-parcel-integrations/ha-emile) | — | — | ✅ |
 | `evri` | Evri | [ha-parcel-integrations/ha-evri](https://github.com/ha-parcel-integrations/ha-evri) | — | ✅ | ✅ |
+| `express_one` | Express One | [ha-parcel-integrations/ha-express-one](https://github.com/ha-parcel-integrations/ha-express-one) | — | — | ✅ |
 | `fan_courier` | FAN Courier | [ha-parcel-integrations/ha-fan-courier](https://github.com/ha-parcel-integrations/ha-fan-courier) | — | — | ✅ |
 | `fedex` | FedEx | [ha-parcel-integrations/ha-fedex](https://github.com/ha-parcel-integrations/ha-fedex) | — | — | ✅ |
 | `geniki_taxydromiki` | Geniki Taxydromiki | [ha-parcel-integrations/ha-geniki-taxydromiki](https://github.com/ha-parcel-integrations/ha-geniki-taxydromiki) | — | — | ✅ |

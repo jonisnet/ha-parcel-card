@@ -1,5 +1,30 @@
 # Changelog
 
+## [2.0.8] — 2026-12-04
+
+### Added
+
+- **Express One** — new carrier from the ha-parcel-integrations family (Croatia and Bulgaria),
+  with its own name, colour and logo. Supports "Add parcel" and "Remove from Home Assistant".
+  With both countries set up, "Add parcel" sends the country of the configured carrier along.
+  The card now supports 95 carriers.
+
+### Changed
+
+- **PostNL: a delivery window that follows the courier** — once a parcel is on its way, PostNL
+  sends a live expected time next to its fixed two-hour window. The integration puts that time
+  at the start of the window but keeps the old end, which read as a window PostNL never gave
+  ("between 12:49 and 14:45" while the courier was due around 12:44). Like the PostNL app, the
+  card now builds its own window around the expected time: half the time still to go on either
+  side, at least 15 and at most 60 minutes, so it narrows as the courier gets closer. PostNL's
+  own window shows in the parcel's details ("Time window: 12:45 – 14:45"). Other carriers are
+  unchanged: their integrations publish one window as is.
+
+### Fixed
+
+- **The van no longer drives into the house** — on a narrow screen (a phone), the "out for
+  delivery" van in the step tracker sat on top of the house. It now stops just before it.
+
 ## [2.0.7] — 2026-11-24
 
 ### Added

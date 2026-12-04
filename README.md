@@ -20,7 +20,7 @@
 [![Sponsor](https://img.shields.io/badge/sponsor-ea4aaa?style=flat-square&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/jonisnet)
 [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-FFDD00?style=flat-square&logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/jonisnet)
 
-**Track parcels from all 90 carriers of the [ha-parcel-integrations](https://github.com/ha-parcel-integrations) family — PostNL, DHL, DPD, UPS, FedEx, USPS, GLS, bpost, La Poste, Evri and many more — in a single Home Assistant card** — with illustrated delivery scenes in every carrier's own colour, letter scans you can zoom into, automatic sensor detection, an "Add parcel" control for account-less carriers, and a full visual editor.
+**Track parcels from all 95 carriers of the [ha-parcel-integrations](https://github.com/ha-parcel-integrations) family — PostNL, DHL, DPD, UPS, FedEx, USPS, GLS, bpost, La Poste, Evri and many more — in a single Home Assistant card** — with illustrated delivery scenes in every carrier's own colour, letter scans you can zoom into, automatic sensor detection, an "Add parcel" control for account-less carriers, and a full visual editor.
 
 📖 **Full documentation, configuration reference and screenshots:** **[jonisnet.github.io/ha-parcel-card](https://jonisnet.github.io/ha-parcel-card/)**
 
@@ -41,7 +41,7 @@
 
 ## Features
 
-- **Multi-carrier** — any of the 94 supported carriers side by side in one card, each with its own logo and brand colour
+- **Multi-carrier** — any of the 95 supported carriers side by side in one card, each with its own logo and brand colour
 - **Illustrated delivery tracker for every carrier** — Registered · Sorting centre · Out for delivery · Delivered, with an extra Pickup point step when applicable. One set of scenes, drawn in each carrier's own colour and carrying its logo; works on a bare Home Assistant, and uses [custom-brand-icons](https://github.com/elax46/custom-brand-icons) logos when you have them
 - **Logos straight from your integrations** — carriers without their own card artwork show the icon their integration ships (Home Assistant 2026.3+), so a newly added carrier brings its logo along
 - **Four tabs** — In Transit · Delivered · Sent · Letters, with parcel details, barcode and a direct tracking link. Pick the tab the card opens on with `default_tab`, or link straight to one with `?parcel_tab=post` — handy from a notification
@@ -73,7 +73,7 @@ Every carrier gets the same five scenes, in its own colour and with its own logo
 
 <img src="https://raw.githubusercontent.com/jonisnet/ha-parcel-card/main/images/v2-carriers-light.png" alt="Delivery scenes for PostNL, DHL, UPS, FedEx, La Poste and GLS">
 
-All 90 carriers side by side, plus more screenshots and examples: [jonisnet.github.io/ha-parcel-card/card/screenshots](https://jonisnet.github.io/ha-parcel-card/card/screenshots/)
+All 95 carriers side by side, plus more screenshots and examples: [jonisnet.github.io/ha-parcel-card/card/screenshots](https://jonisnet.github.io/ha-parcel-card/card/screenshots/)
 
 ---
 
@@ -125,6 +125,7 @@ via `type: custom`, no code changes needed here. See **[the integration contract
 | **ELTA Courier** | [ha-parcel-integrations/ha-elta-courier](https://github.com/ha-parcel-integrations/ha-elta-courier) | ✅ | — | — |
 | **eMile** | [ha-parcel-integrations/ha-emile](https://github.com/ha-parcel-integrations/ha-emile) | ✅ | — | — |
 | **Evri** | [ha-parcel-integrations/ha-evri](https://github.com/ha-parcel-integrations/ha-evri) | ✅ | ✅ | — |
+| **Express One** | [ha-parcel-integrations/ha-express-one](https://github.com/ha-parcel-integrations/ha-express-one) | ✅ | — | — |
 | **FAN Courier** | [ha-parcel-integrations/ha-fan-courier](https://github.com/ha-parcel-integrations/ha-fan-courier) | ✅ | — | — |
 | **FedEx** | [ha-parcel-integrations/ha-fedex](https://github.com/ha-parcel-integrations/ha-fedex) | ✅ | — | — |
 | **Geniki Taxydromiki** | [ha-parcel-integrations/ha-geniki-taxydromiki](https://github.com/ha-parcel-integrations/ha-geniki-taxydromiki) | ✅ | — | — |

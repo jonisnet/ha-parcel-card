@@ -68,7 +68,7 @@ window.HAParcelCard.getSelectValue = window.HAParcelCard.getSelectValue || ((ev,
 
 (() => {
 const { LitElement, html, css } = window.HAParcelCard.getLit();
-const CARD_VERSION = 'v2.0.7';
+const CARD_VERSION = 'v2.0.8';
 console.info(`%c HA-PARCEL-CARD %c ${CARD_VERSION} `, 'color: white; background: #ed8c00; font-weight: bold;', 'color: #ed8c00; background: white; font-weight: bold;');
 
 const DEFAULT_CARRIER_ICON = 'mdi:package-variant-closed';
@@ -243,6 +243,7 @@ const TRANSLATIONS = {
         optional_account_help: '{carrier} works with or without an account — pick the detected account, or leave this field empty if you only track by code (sensors named sensor.{slug}_*).',
         postal_code_account_help: '{carrier} has no account — enter the postal code you set up the integration with.',
         hub_account_help: '{carrier} works with an account or with postal-code hubs — pick the detected account, or for a hub enter its postal code (needed for "+ Add parcel" when you have more than one hub).',
+        country_account_help: '{carrier} has one entry per country — pick the detected country (for example croatia); the sensors are named sensor.{slug}_<country>_*.',
         show_add_parcel: 'Show "Add parcel" on the card',
         add_parcel_toggle: 'Add parcel',
         add_parcel_carrier: 'Carrier',
@@ -303,6 +304,7 @@ const TRANSLATIONS = {
         from_time: 'from {time}',
         expected_between_days: 'Expected between {from} and {to}',
         show_contents: 'Show what is in the parcel',
+        label_time_window: 'Time window',
         pickup_ready_today: 'Ready since today',
         pickup_ready_one_day: 'Waiting for 1 day',
         pickup_ready_days: 'Waiting for {n} days',
@@ -446,6 +448,7 @@ const TRANSLATIONS = {
         optional_account_help: '{carrier} werkt met of zonder account — kies het gevonden account, of laat dit veld leeg als je alleen op code volgt (sensoren heten sensor.{slug}_*).',
         postal_code_account_help: '{carrier} heeft geen account — vul de postcode in waarmee je de integratie hebt ingesteld.',
         hub_account_help: '{carrier} werkt met een account of met postcode-hubs — kies het gevonden account, of vul bij een hub de postcode in (nodig voor "+ Pakket toevoegen" als je meer dan één hub hebt).',
+        country_account_help: '{carrier} heeft één invoer per land — kies het gevonden land (bijvoorbeeld croatia); de sensoren heten sensor.{slug}_<land>_*.',
         show_add_parcel: 'Toon "Pakket toevoegen" op de kaart',
         add_parcel_toggle: 'Pakket toevoegen',
         add_parcel_carrier: 'Dienst',
@@ -506,6 +509,7 @@ const TRANSLATIONS = {
         from_time: 'vanaf {time}',
         expected_between_days: 'Verwacht tussen {from} en {to}',
         show_contents: 'Toon wat er in het pakket zit',
+        label_time_window: 'Tijdvak',
         pickup_ready_today: 'Ligt sinds vandaag klaar',
         pickup_ready_one_day: 'Ligt 1 dag klaar',
         pickup_ready_days: 'Ligt {n} dagen klaar',
@@ -650,6 +654,7 @@ const TRANSLATIONS = {
         optional_account_help: '{carrier} работи с или без акаунт — изберете открития акаунт или оставете полето празно, ако проследявате само по код (сензори sensor.{slug}_*).',
         postal_code_account_help: '{carrier} няма акаунт — въведете пощенския код, с който сте настроили интеграцията.',
         hub_account_help: '{carrier} работи с акаунт или с хъбове по пощенски код — изберете открития акаунт или за хъб въведете неговия пощенски код (нужен за „+ Добави пратка“, ако имате повече от един хъб).',
+        country_account_help: '{carrier} има по един запис за всяка държава — изберете откритата държава (например bulgaria); сензорите се казват sensor.{slug}_<държава>_*.',
         show_add_parcel: 'Показвай "Добави пратка" на картата',
         add_parcel_toggle: 'Добави пратка',
         add_parcel_carrier: 'Превозвач',
@@ -710,6 +715,7 @@ const TRANSLATIONS = {
         from_time: 'от {time}',
         expected_between_days: 'Очаквана между {from} и {to}',
         show_contents: 'Показвай какво има в пратката',
+        label_time_window: 'Времеви интервал',
         pickup_ready_today: 'Готова от днес',
         pickup_ready_one_day: 'Чака от 1 ден',
         pickup_ready_days: 'Чака от {n} дни',
@@ -854,6 +860,7 @@ const TRANSLATIONS = {
         optional_account_help: '{carrier} funguje s účtem i bez něj — vyberte nalezený účet, nebo nechte pole prázdné, pokud sledujete jen podle kódu (senzory sensor.{slug}_*).',
         postal_code_account_help: '{carrier} nemá účet — zadejte PSČ, se kterým jste integraci nastavili.',
         hub_account_help: '{carrier} funguje s účtem nebo s huby podle PSČ — vyberte nalezený účet, nebo u hubu zadejte jeho PSČ (potřebné pro „+ Přidat zásilku“, pokud máte více hubů).',
+        country_account_help: '{carrier} má jednu položku pro každou zemi — vyberte nalezenou zemi (například croatia); senzory se jmenují sensor.{slug}_<země>_*.',
         show_add_parcel: 'Zobrazit "Přidat zásilku" na kartě',
         add_parcel_toggle: 'Přidat zásilku',
         add_parcel_carrier: 'Dopravce',
@@ -914,6 +921,7 @@ const TRANSLATIONS = {
         from_time: 'od {time}',
         expected_between_days: 'Očekáváno mezi {from} a {to}',
         show_contents: 'Zobrazit, co je v zásilce',
+        label_time_window: 'Časové okno',
         pickup_ready_today: 'Připraveno od dnes',
         pickup_ready_one_day: 'Čeká 1 den',
         pickup_ready_days: 'Čeká {n} dní',
@@ -1058,6 +1066,7 @@ const TRANSLATIONS = {
         optional_account_help: '{carrier} virker med eller uden konto — vælg den fundne konto, eller lad feltet være tomt, hvis du kun sporer via kode (sensorer hedder sensor.{slug}_*).',
         postal_code_account_help: '{carrier} har ingen konto — indtast det postnummer, du satte integrationen op med.',
         hub_account_help: '{carrier} virker med en konto eller med postnummer-hubs — vælg den fundne konto, eller indtast hubbens postnummer (nødvendigt for "+ Tilføj pakke", når du har mere end én hub).',
+        country_account_help: '{carrier} har én post pr. land — vælg det fundne land (for eksempel croatia); sensorerne hedder sensor.{slug}_<land>_*.',
         show_add_parcel: 'Vis "Tilføj pakke" på kortet',
         add_parcel_toggle: 'Tilføj pakke',
         add_parcel_carrier: 'Transportør',
@@ -1118,6 +1127,7 @@ const TRANSLATIONS = {
         from_time: 'fra {time}',
         expected_between_days: 'Forventet mellem {from} og {to}',
         show_contents: 'Vis hvad pakken indeholder',
+        label_time_window: 'Tidsrum',
         pickup_ready_today: 'Klar siden i dag',
         pickup_ready_one_day: 'Klar i 1 dag',
         pickup_ready_days: 'Klar i {n} dage',
@@ -1262,6 +1272,7 @@ const TRANSLATIONS = {
         optional_account_help: '{carrier} funktioniert mit oder ohne Konto — wähle das erkannte Konto oder lass dieses Feld leer, wenn du nur per Sendungsnummer verfolgst (Sensoren heißen sensor.{slug}_*).',
         postal_code_account_help: '{carrier} hat kein Konto — gib die Postleitzahl ein, mit der du die Integration eingerichtet hast.',
         hub_account_help: '{carrier} funktioniert mit einem Konto oder mit Postleitzahl-Hubs — wähle das erkannte Konto oder gib bei einem Hub dessen Postleitzahl ein (nötig für "+ Paket hinzufügen", wenn du mehr als einen Hub hast).',
+        country_account_help: '{carrier} hat einen Eintrag pro Land — wähle das gefundene Land (zum Beispiel croatia); die Sensoren heißen sensor.{slug}_<land>_*.',
         show_add_parcel: '"Paket hinzufügen" auf der Karte anzeigen',
         add_parcel_toggle: 'Paket hinzufügen',
         add_parcel_carrier: 'Zustelldienst',
@@ -1322,6 +1333,7 @@ const TRANSLATIONS = {
         from_time: 'ab {time}',
         expected_between_days: 'Erwartet zwischen {from} und {to}',
         show_contents: 'Paketinhalt anzeigen',
+        label_time_window: 'Zeitfenster',
         pickup_ready_today: 'Seit heute abholbereit',
         pickup_ready_one_day: 'Seit 1 Tag abholbereit',
         pickup_ready_days: 'Seit {n} Tagen abholbereit',
@@ -1466,6 +1478,7 @@ const TRANSLATIONS = {
         optional_account_help: '{carrier} funciona con o sin cuenta: elige la cuenta detectada o deja este campo vacío si solo haces seguimiento por código (sensores llamados sensor.{slug}_*).',
         postal_code_account_help: '{carrier} no tiene cuenta: introduce el código postal con el que configuraste la integración.',
         hub_account_help: '{carrier} funciona con una cuenta o con hubs por código postal: elige la cuenta detectada o, para un hub, introduce su código postal (necesario para «+ Añadir paquete» si tienes más de un hub).',
+        country_account_help: '{carrier} tiene una entrada por país — elige el país detectado (por ejemplo croatia); los sensores se llaman sensor.{slug}_<país>_*.',
         show_add_parcel: 'Mostrar "Añadir paquete" en la tarjeta',
         add_parcel_toggle: 'Añadir paquete',
         add_parcel_carrier: 'Transportista',
@@ -1526,6 +1539,7 @@ const TRANSLATIONS = {
         from_time: 'desde las {time}',
         expected_between_days: 'Previsto entre el {from} y el {to}',
         show_contents: 'Mostrar el contenido del paquete',
+        label_time_window: 'Franja horaria',
         pickup_ready_today: 'Listo desde hoy',
         pickup_ready_one_day: 'Listo desde hace 1 día',
         pickup_ready_days: 'Listo desde hace {n} días',
@@ -1670,6 +1684,7 @@ const TRANSLATIONS = {
         optional_account_help: '{carrier} toimii tilin kanssa tai ilman — valitse löydetty tili tai jätä kenttä tyhjäksi, jos seuraat vain seurantakoodilla (anturit sensor.{slug}_*).',
         postal_code_account_help: '{carrier}: ei tiliä — anna postinumero, jolla määritit integraation.',
         hub_account_help: '{carrier} toimii tilin tai postinumerokohtaisten hubien kanssa — valitse löydetty tili tai anna hubin postinumero (tarvitaan "+ Lisää paketti" -toimintoon, jos hubeja on useampi).',
+        country_account_help: '{carrier} käyttää yhtä merkintää maata kohden — valitse löydetty maa (esimerkiksi croatia); anturit ovat nimeltään sensor.{slug}_<maa>_*.',
         show_add_parcel: 'Näytä "Lisää paketti" kortissa',
         add_parcel_toggle: 'Lisää paketti',
         add_parcel_carrier: 'Kuljetusyhtiö',
@@ -1730,6 +1745,7 @@ const TRANSLATIONS = {
         from_time: 'klo {time} alkaen',
         expected_between_days: 'Odotetaan {from}–{to}',
         show_contents: 'Näytä paketin sisältö',
+        label_time_window: 'Aikaikkuna',
         pickup_ready_today: 'Valmiina tänään alkaen',
         pickup_ready_one_day: 'Odottanut 1 päivän',
         pickup_ready_days: 'Odottanut {n} päivää',
@@ -1874,6 +1890,7 @@ const TRANSLATIONS = {
         optional_account_help: '{carrier} fonctionne avec ou sans compte — choisissez le compte détecté, ou laissez ce champ vide si vous suivez uniquement par numéro (capteurs nommés sensor.{slug}_*).',
         postal_code_account_help: '{carrier} n\'a pas de compte — saisissez le code postal utilisé lors de la configuration de l\'intégration.',
         hub_account_help: '{carrier} fonctionne avec un compte ou avec des hubs par code postal — choisissez le compte détecté ou, pour un hub, saisissez son code postal (nécessaire pour « + Ajouter un colis » si vous avez plusieurs hubs).',
+        country_account_help: '{carrier} a une entrée par pays — choisissez le pays détecté (par exemple croatia) ; les capteurs s\'appellent sensor.{slug}_<pays>_*.',
         show_add_parcel: 'Afficher "Ajouter un colis" sur la carte',
         add_parcel_toggle: 'Ajouter un colis',
         add_parcel_carrier: 'Transporteur',
@@ -1934,6 +1951,7 @@ const TRANSLATIONS = {
         from_time: 'à partir de {time}',
         expected_between_days: 'Prévu entre le {from} et le {to}',
         show_contents: 'Afficher le contenu du colis',
+        label_time_window: 'Créneau',
         pickup_ready_today: 'Disponible depuis aujourd\'hui',
         pickup_ready_one_day: 'Disponible depuis 1 jour',
         pickup_ready_days: 'Disponible depuis {n} jours',
@@ -2078,6 +2096,7 @@ const TRANSLATIONS = {
         optional_account_help: '{carrier} खाते के साथ या बिना काम करता है — मिला हुआ खाता चुनें, या केवल कोड से ट्रैक करने पर यह फ़ील्ड खाली छोड़ें (सेंसर sensor.{slug}_*)।',
         postal_code_account_help: '{carrier} का कोई खाता नहीं है — वह पिन कोड दर्ज करें जिससे आपने इंटीग्रेशन सेट किया था।',
         hub_account_help: '{carrier} खाते या पिन कोड हब के साथ काम करता है — मिला हुआ खाता चुनें, या हब के लिए उसका पिन कोड दर्ज करें (एक से अधिक हब होने पर "+ पार्सल जोड़ें" के लिए ज़रूरी)।',
+        country_account_help: '{carrier} में हर देश के लिए एक प्रविष्टि होती है — मिला हुआ देश चुनें (जैसे croatia); सेंसर के नाम sensor.{slug}_<देश>_* हैं।',
         show_add_parcel: 'कार्ड पर "पार्सल जोड़ें" दिखाएँ',
         add_parcel_toggle: 'पार्सल जोड़ें',
         add_parcel_carrier: 'कैरियर',
@@ -2138,6 +2157,7 @@ const TRANSLATIONS = {
         from_time: '{time} से',
         expected_between_days: 'अपेक्षित {from} और {to} के बीच',
         show_contents: 'पार्सल में क्या है, दिखाएँ',
+        label_time_window: 'समय-सीमा',
         pickup_ready_today: 'आज से तैयार',
         pickup_ready_one_day: '1 दिन से इंतज़ार में',
         pickup_ready_days: '{n} दिनों से इंतज़ार में',
@@ -2282,6 +2302,7 @@ const TRANSLATIONS = {
         optional_account_help: 'A(z) {carrier} fiókkal és anélkül is működik — válaszd a megtalált fiókot, vagy hagyd üresen a mezőt, ha csak kód alapján követsz (szenzorok: sensor.{slug}_*).',
         postal_code_account_help: 'A(z) {carrier} szolgáltatónál nincs fiók — add meg az irányítószámot, amellyel az integrációt beállítottad.',
         hub_account_help: 'A(z) {carrier} fiókkal vagy irányítószám szerinti hubokkal működik — válaszd ki a talált fiókot, vagy hubnál add meg az irányítószámát (több hub esetén ez kell a „+ Csomag hozzáadása” funkcióhoz).',
+        country_account_help: 'A(z) {carrier} országonként egy bejegyzést használ — válaszd a talált országot (például croatia); az érzékelők neve sensor.{slug}_<ország>_*.',
         show_add_parcel: '"Csomag hozzáadása" megjelenítése a kártyán',
         add_parcel_toggle: 'Csomag hozzáadása',
         add_parcel_carrier: 'Szolgáltató',
@@ -2342,6 +2363,7 @@ const TRANSLATIONS = {
         from_time: '{time} órától',
         expected_between_days: 'Várható {from} és {to} között',
         show_contents: 'A csomag tartalmának megjelenítése',
+        label_time_window: 'Időablak',
         pickup_ready_today: 'Ma óta átvehető',
         pickup_ready_one_day: '1 napja átvehető',
         pickup_ready_days: '{n} napja átvehető',
@@ -2486,6 +2508,7 @@ const TRANSLATIONS = {
         optional_account_help: '{carrier} funziona con o senza account — scegli l\'account rilevato, oppure lascia vuoto questo campo se tracci solo tramite codice (sensori chiamati sensor.{slug}_*).',
         postal_code_account_help: '{carrier} non ha account — inserisci il codice postale con cui hai configurato l\'integrazione.',
         hub_account_help: '{carrier} funziona con un account o con hub per codice postale — scegli l\'account rilevato oppure, per un hub, inserisci il suo codice postale (necessario per «+ Aggiungi pacco» se hai più di un hub).',
+        country_account_help: '{carrier} ha una voce per paese — scegli il paese rilevato (ad esempio croatia); i sensori si chiamano sensor.{slug}_<paese>_*.',
         show_add_parcel: 'Mostra "Aggiungi pacco" sulla scheda',
         add_parcel_toggle: 'Aggiungi pacco',
         add_parcel_carrier: 'Corriere',
@@ -2546,6 +2569,7 @@ const TRANSLATIONS = {
         from_time: 'dalle {time}',
         expected_between_days: 'Previsto tra il {from} e il {to}',
         show_contents: 'Mostra il contenuto del pacco',
+        label_time_window: 'Fascia oraria',
         pickup_ready_today: 'Pronto da oggi',
         pickup_ready_one_day: 'Pronto da 1 giorno',
         pickup_ready_days: 'Pronto da {n} giorni',
@@ -2690,6 +2714,7 @@ const TRANSLATIONS = {
         optional_account_help: '{carrier} fungerer med eller uten konto — velg den oppdagede kontoen, eller la feltet stå tomt hvis du bare sporer med kode (sensorer heter sensor.{slug}_*).',
         postal_code_account_help: '{carrier} har ingen konto — skriv inn postnummeret du satte opp integrasjonen med.',
         hub_account_help: '{carrier} fungerer med en konto eller med postnummer-huber — velg kontoen som ble funnet, eller skriv inn hubens postnummer (trengs for "+ Legg til pakke" når du har mer enn én hub).',
+        country_account_help: '{carrier} har én oppføring per land — velg landet som ble funnet (for eksempel croatia); sensorene heter sensor.{slug}_<land>_*.',
         show_add_parcel: 'Vis "Legg til pakke" på kortet',
         add_parcel_toggle: 'Legg til pakke',
         add_parcel_carrier: 'Transportør',
@@ -2750,6 +2775,7 @@ const TRANSLATIONS = {
         from_time: 'fra {time}',
         expected_between_days: 'Forventet mellom {from} og {to}',
         show_contents: 'Vis hva pakken inneholder',
+        label_time_window: 'Tidsvindu',
         pickup_ready_today: 'Klar siden i dag',
         pickup_ready_one_day: 'Klar i 1 dag',
         pickup_ready_days: 'Klar i {n} dager',
@@ -2894,6 +2920,7 @@ const TRANSLATIONS = {
         optional_account_help: '{carrier} działa z kontem lub bez — wybierz wykryte konto albo zostaw to pole puste, jeśli śledzisz tylko po numerze (czujniki sensor.{slug}_*).',
         postal_code_account_help: '{carrier} nie ma konta — wpisz kod pocztowy, z którym skonfigurowano integrację.',
         hub_account_help: '{carrier} działa z kontem lub z hubami według kodu pocztowego — wybierz wykryte konto albo dla huba wpisz jego kod pocztowy (potrzebny do „+ Dodaj paczkę”, gdy masz więcej niż jeden hub).',
+        country_account_help: '{carrier} ma jeden wpis na kraj — wybierz wykryty kraj (na przykład croatia); czujniki nazywają się sensor.{slug}_<kraj>_*.',
         show_add_parcel: 'Pokaż "Dodaj paczkę" na karcie',
         add_parcel_toggle: 'Dodaj paczkę',
         add_parcel_carrier: 'Przewoźnik',
@@ -2954,6 +2981,7 @@ const TRANSLATIONS = {
         from_time: 'od {time}',
         expected_between_days: 'Spodziewana między {from} a {to}',
         show_contents: 'Pokaż zawartość przesyłki',
+        label_time_window: 'Przedział czasowy',
         pickup_ready_today: 'Gotowa od dziś',
         pickup_ready_one_day: 'Czeka od 1 dnia',
         pickup_ready_days: 'Czeka od {n} dni',
@@ -3098,6 +3126,7 @@ const TRANSLATIONS = {
         optional_account_help: '{carrier} funciona com ou sem conta — escolha a conta detetada, ou deixe este campo vazio se só seguir por código (sensores chamados sensor.{slug}_*).',
         postal_code_account_help: '{carrier} não tem conta — introduza o código postal com que configurou a integração.',
         hub_account_help: '{carrier} funciona com uma conta ou com hubs por código postal — escolha a conta detetada ou, para um hub, introduza o código postal (necessário para «+ Adicionar encomenda» se tiver mais de um hub).',
+        country_account_help: '{carrier} tem uma entrada por país — escolha o país detetado (por exemplo croatia); os sensores chamam-se sensor.{slug}_<país>_*.',
         show_add_parcel: 'Mostrar "Adicionar encomenda" no cartão',
         add_parcel_toggle: 'Adicionar encomenda',
         add_parcel_carrier: 'Transportadora',
@@ -3158,6 +3187,7 @@ const TRANSLATIONS = {
         from_time: 'a partir das {time}',
         expected_between_days: 'Previsto entre {from} e {to}',
         show_contents: 'Mostrar o conteúdo da encomenda',
+        label_time_window: 'Janela horária',
         pickup_ready_today: 'Disponível desde hoje',
         pickup_ready_one_day: 'Disponível há 1 dia',
         pickup_ready_days: 'Disponível há {n} dias',
@@ -3302,6 +3332,7 @@ const TRANSLATIONS = {
         optional_account_help: '{carrier} funcționează cu sau fără cont — alege contul detectat sau lasă câmpul gol dacă urmărești doar după cod (senzori numiți sensor.{slug}_*).',
         postal_code_account_help: '{carrier} nu are cont — introdu codul poștal cu care ai configurat integrarea.',
         hub_account_help: '{carrier} funcționează cu un cont sau cu huburi pe cod poștal — alege contul detectat sau, pentru un hub, introdu codul său poștal (necesar pentru „+ Adaugă colet” când ai mai multe huburi).',
+        country_account_help: '{carrier} are câte o intrare pentru fiecare țară — alege țara detectată (de exemplu croatia); senzorii se numesc sensor.{slug}_<țară>_*.',
         show_add_parcel: 'Afișează "Adaugă colet" pe card',
         add_parcel_toggle: 'Adaugă colet',
         add_parcel_carrier: 'Curier',
@@ -3362,6 +3393,7 @@ const TRANSLATIONS = {
         from_time: 'de la {time}',
         expected_between_days: 'Estimat între {from} și {to}',
         show_contents: 'Afișează conținutul coletului',
+        label_time_window: 'Interval orar',
         pickup_ready_today: 'Gata de azi',
         pickup_ready_one_day: 'Gata de 1 zi',
         pickup_ready_days: 'Gata de {n} zile',
@@ -3506,6 +3538,7 @@ const TRANSLATIONS = {
         optional_account_help: '{carrier} funguje s účtom aj bez neho — vyberte nájdený účet, alebo nechajte pole prázdne, ak sledujete len podľa kódu (senzory sensor.{slug}_*).',
         postal_code_account_help: '{carrier} nemá účet — zadajte PSČ, s ktorým ste integráciu nastavili.',
         hub_account_help: '{carrier} funguje s účtom alebo s hubmi podľa PSČ — vyberte nájdený účet, alebo pri hube zadajte jeho PSČ (potrebné pre „+ Pridať zásielku“, ak máte viac hubov).',
+        country_account_help: '{carrier} má jednu položku pre každú krajinu — vyberte nájdenú krajinu (napríklad croatia); senzory sa volajú sensor.{slug}_<krajina>_*.',
         show_add_parcel: 'Zobraziť "Pridať zásielku" na karte',
         add_parcel_toggle: 'Pridať zásielku',
         add_parcel_carrier: 'Dopravca',
@@ -3566,6 +3599,7 @@ const TRANSLATIONS = {
         from_time: 'od {time}',
         expected_between_days: 'Očakávané medzi {from} a {to}',
         show_contents: 'Zobraziť obsah zásielky',
+        label_time_window: 'Časové okno',
         pickup_ready_today: 'Pripravené od dnes',
         pickup_ready_one_day: 'Čaká 1 deň',
         pickup_ready_days: 'Čaká {n} dní',
@@ -3710,6 +3744,7 @@ const TRANSLATIONS = {
         optional_account_help: '{carrier} fungerar med eller utan konto — välj det hittade kontot, eller lämna fältet tomt om du bara spårar via kod (sensorer heter sensor.{slug}_*).',
         postal_code_account_help: '{carrier} har inget konto — ange postnumret du konfigurerade integrationen med.',
         hub_account_help: '{carrier} fungerar med ett konto eller med postnummer-hubbar — välj det hittade kontot, eller ange hubbens postnummer (behövs för "+ Lägg till paket" när du har mer än en hubb).',
+        country_account_help: '{carrier} har en post per land — välj det hittade landet (till exempel croatia); sensorerna heter sensor.{slug}_<land>_*.',
         show_add_parcel: 'Visa "Lägg till paket" på kortet',
         add_parcel_toggle: 'Lägg till paket',
         add_parcel_carrier: 'Transportör',
@@ -3770,6 +3805,7 @@ const TRANSLATIONS = {
         from_time: 'från {time}',
         expected_between_days: 'Väntas mellan {from} och {to}',
         show_contents: 'Visa vad paketet innehåller',
+        label_time_window: 'Tidsfönster',
         pickup_ready_today: 'Klart sedan i dag',
         pickup_ready_one_day: 'Klart i 1 dag',
         pickup_ready_days: 'Klart i {n} dagar',
@@ -3914,6 +3950,7 @@ const TRANSLATIONS = {
         optional_account_help: '{carrier} працює з обліковим записом або без нього — виберіть знайдений обліковий запис або залиште поле порожнім, якщо відстежуєте лише за кодом (сенсори sensor.{slug}_*).',
         postal_code_account_help: '{carrier} не має облікового запису — введіть поштовий індекс, з яким налаштовано інтеграцію.',
         hub_account_help: '{carrier} працює з обліковим записом або з хабами за поштовим індексом — виберіть знайдений обліковий запис або для хаба введіть його поштовий індекс (потрібно для «+ Додати посилку», якщо хабів більше одного).',
+        country_account_help: '{carrier} має один запис для кожної країни — виберіть знайдену країну (наприклад croatia); сенсори називаються sensor.{slug}_<країна>_*.',
         show_add_parcel: 'Показати "Додати посилку" на картці',
         add_parcel_toggle: 'Додати посилку',
         add_parcel_carrier: 'Перевізник',
@@ -3974,6 +4011,7 @@ const TRANSLATIONS = {
         from_time: 'з {time}',
         expected_between_days: 'Очікується між {from} і {to}',
         show_contents: 'Показувати вміст посилки',
+        label_time_window: 'Часове вікно',
         pickup_ready_today: 'Готово з сьогодні',
         pickup_ready_one_day: 'Чекає 1 день',
         pickup_ready_days: 'Чекає {n} днів',
@@ -4098,6 +4136,7 @@ const IMG = {
     meest:       `${REPO_BASE}/meest`,
     xlcourier:   `${REPO_BASE}/xlcourier`,
     overseas_express: `${REPO_BASE}/overseas_express`,
+    express_one: `${REPO_BASE}/express_one`,
 };
 
 // Points at the ha-parcel-integrations org, not the individual maintainers' personal repos
@@ -4201,6 +4240,7 @@ const CARRIER_REPO_URLS = {
     meest:       'https://github.com/ha-parcel-integrations/ha-meest',
     xlcourier:   'https://github.com/ha-parcel-integrations/ha-xlcourier',
     overseas_express: 'https://github.com/ha-parcel-integrations/ha-overseas-express',
+    express_one: 'https://github.com/ha-parcel-integrations/ha-express-one',
 };
 
 // Static steps are rendered inline from the shared scene templates below.
@@ -4418,6 +4458,7 @@ const CARRIER_ASSETS = {
     meest:                 { logo: `${IMG.meest}/meest-logo.png?raw=true`, logo_is_icon: true },
     xlcourier:             { logo: `${IMG.xlcourier}/xlcourier-logo.png?raw=true`, logo_is_icon: true },
     overseas_express:      { logo: `${IMG.overseas_express}/overseas_express-logo.png?raw=true`, logo_is_icon: true },
+    express_one:           { logo: `${IMG.express_one}/express_one-logo.png?raw=true`, logo_is_icon: true },
     custom: { logo: null, van: null, banner: null }
 };
 
@@ -4741,6 +4782,14 @@ const CARRIER_PRESETS = {
     // integration's own brand icon (#f58220). Incoming only — no outgoing sensors, no letters.
     overseas_express: { label: 'Overseas Express',     icon: 'mdi:package-variant-closed', color: '#f58220', schema: 'canonical',     supports_letters: false, supports_outgoing: false, sensor_slug: 'overseas_express',
                     track_parcel_service: { domain: 'overseas_express', field: 'tracking_code', supports_postal_code: false } },
+    // Croatia and Bulgaria, one config entry per country (entry title "Express One Croatia" /
+    // "Express One Bulgaria", so sensors are sensor.express_one_croatia_* / _bulgaria_*). Code
+    // based, no account. With both countries set up, track_parcel needs `country`: the card
+    // derives it from the carrier's user slug via country_by_user. Express One sends no delivery
+    // time, weight or sender. Brand colour pixel-sampled from the integration's brand icon
+    // (#f58220). Incoming only — no outgoing sensors, no letters.
+    express_one:  { label: 'Express One',                icon: 'mdi:package-variant-closed', color: '#f58220', schema: 'canonical',     supports_letters: false, supports_outgoing: false, sensor_slug: 'express_one',
+                    track_parcel_service: { domain: 'express_one', field: 'tracking_code', supports_postal_code: false, country_by_user: { croatia: 'hr', bulgaria: 'bg' } } },
     custom:       { label: 'Custom',                     icon: 'mdi:package-variant-closed', color: '#ed8c00', schema: 'canonical',     supports_letters: false, sensor_slug: null     }
 };
 
@@ -4774,6 +4823,23 @@ const CARRIER_EXTRA_DETAILS = {
         if (raw.delivery_address_type === 'Rerouted') out.push({ icon: 'mdi:redo-variant', labelKey: 'extra_rerouted' });
         return out;
     }
+};
+
+// How each carrier's integration fills the delivery time differs (checked across all 94 in
+// Dec 2026): almost all publish one window or date as planned_from/planned_to, which the card
+// shows as is. A carrier listed here also has a single live ETA in `raw`; see
+// _carrierWindowOverride() for how the card turns that into the window it shows.
+//   eta(raw)    → ISO string of the live ETA, or null
+//   window(raw) → [from, to] ISO strings of the carrier's own (unchanged) window
+// PostNL: ha-postnl puts `expected_datetime` in planned_from but keeps the old window's end in
+// planned_to, which reads as a window PostNL never gave ("between 12:49 and 14:45" while the
+// courier is due around 12:44). Trunkrs, by contrast, already publishes its narrow live window
+// whole, so it needs nothing here.
+const CARRIER_TIME_SOURCES = {
+    postnl: {
+        eta: (raw) => raw.expected_datetime || null,
+        window: (raw) => [raw.planned_from || null, raw.planned_to || null],
+    },
 };
 
 function slugifyUserSlug(text) {
@@ -5141,6 +5207,7 @@ const GENERIC_ACCOUNT_HELP = {
     meest: 'optional_account_help',
     xlcourier: 'no_account_help',
     overseas_express: 'no_account_help',
+    express_one: 'country_account_help',
     mondial_relay: 'hub_account_help',
     hermes: 'optional_account_help',
     postnord: 'optional_account_help',
@@ -5368,6 +5435,7 @@ const BANNER_LOGO_METRICS = Object.freeze({
     meest: [0,0,1,1,1,0.79825,0.78152],
     xlcourier: [0,0,1,1,1,0.96316,0.92248],
     overseas_express: [0.06901,0.23307,0.86328,0.53125,1.625,0.64432,0],
+    express_one: [0.06901,0.23307,0.86328,0.53125,1.625,0.64432,0],
 });
 // GENERATED:BANNER_LOGO_METRICS:END
 
@@ -7192,6 +7260,9 @@ class HaParcelCard extends HTMLElement {
 
         const data = { [svc.field]: value };
         if (svc.supports_postal_code && carrier.user && !carrier.user.includes('@')) data.postal_code = carrier.user;
+        // One entry per country (Express One): the user slug is the country, e.g. "croatia".
+        const country = svc.country_by_user?.[String(carrier.user || '').toLowerCase()];
+        if (country) data.country = country;
         if (svc.requires_config_entry_id) {
             const entryId = this._resolveConfigEntryId(carrier);
             if (!entryId) {
@@ -7234,7 +7305,7 @@ class HaParcelCard extends HTMLElement {
         const items = Array.isArray(displayed)
             ? displayed
             : [...(displayed.upcoming || []), ...(displayed.delivered || [])];
-        return items.map(i => `${i.key}|${i.delivered}|${i.status_message || ''}|${i.contents || ''}|${i.planned_from || ''}|${i.planned_to || ''}`).join(',');
+        return items.map(i => `${i.key}|${i.delivered}|${i.status_message || ''}|${i.contents || ''}|${i.planned_from || ''}|${i.planned_to || ''}|${i.raw?.expected_datetime || ''}|${this._carrierWindowOverride(i)?.margin || ''}`).join(',');
     }
 
     updateContent() {
@@ -7316,15 +7387,16 @@ class HaParcelCard extends HTMLElement {
         const currentStatus = stepOrder[stepIndex - 1];
         let heroImgHtml;
         if (currentStatus === 'out_for_delivery') {
-            // 75%, not 25% — this is the one moment the parcel is genuinely close to arriving,
-            // so the van belongs near the house end of the road, not near the start of it.
+            // Near the house end of the road: this is the one moment the parcel is genuinely close
+            // to arriving. Anchored to the right (just before the house) rather than at left:75%,
+            // which on a narrow phone road put the van inside the house.
             heroImgHtml = `
                 <div class="visual-road">
                     <div class="house-bg">🏠</div>
                     <div class="road-line"></div>
                     ${selected.carrier_van
-                        ? `<img class="carrier-van-gif" src="${selected.carrier_van}" alt="${selected.carrier_name || ''}" style="left:75%;" />`
-                        : `<div class="carrier-chip" style="background:${color}; left:75%;"><ha-icon icon="${selected.carrier_icon || DEFAULT_CARRIER_ICON}"></ha-icon></div>`}
+                        ? `<img class="carrier-van-gif" src="${selected.carrier_van}" alt="${selected.carrier_name || ''}" style="left:auto; right:max(44px, calc(25% - 40px));" />`
+                        : `<div class="carrier-chip" style="background:${color}; left:auto; right:max(44px, calc(25% - 18px));"><ha-icon icon="${selected.carrier_icon || DEFAULT_CARRIER_ICON}"></ha-icon></div>`}
                 </div>`;
         } else {
             const key = currentStatus === 'registered' ? 'registered'
@@ -7391,8 +7463,51 @@ class HaParcelCard extends HTMLElement {
     // "Tomorrow" / "The day after tomorrow", or an "Expected on {date}" fallback beyond that) plus
     // the planned time or window. Used by both the parcel list and the step tracker hero info so
     // they read consistently. Returns null when there's no planned_from to work with.
+    // The delivery window to show for a carrier in CARRIER_TIME_SOURCES that has a live ETA on the
+    // same day as its own window (an ETA for another day is ignored, as the integration does): a
+    // window built around the ETA, half the time still to go on either side, at least 15 and at
+    // most 60 minutes, so it narrows as the courier gets closer. The PostNL app does the same,
+    // also while the ETA is still inside PostNL's own two-hour window (seen live 2026-12-04:
+    // ETA 12:45 in a 12:45–14:45 window showed as 12:27–13:03).
+    // Returns { from, to, built, margin } or null when the published window should be used as is.
+    _carrierWindowOverride(item) {
+        const src = CARRIER_TIME_SOURCES[item.carrier_type];
+        if (!src || item.delivered || !item.planned_from) return null;
+        const raw = item.raw || item;
+        const eta = src.eta(raw);
+        const etaDate = eta ? new Date(eta) : null;
+        if (!etaDate || isNaN(etaDate)) return null;
+        const [from, to] = src.window(raw);
+        const etaWall = this._wallClock(eta);
+        const dayWall = this._wallClock(from || item.planned_from);
+        if (!etaWall || !dayWall || etaWall.day !== dayWall.day) return null;
+        const minutesLeft = (etaDate.getTime() - Date.now()) / 60000;
+        const margin = Math.min(60, Math.max(15, Math.round(minutesLeft / 2)));
+        return {
+            from: new Date(etaDate.getTime() - margin * 60000).toISOString(),
+            to: new Date(etaDate.getTime() + margin * 60000).toISOString(),
+            built: true,
+            margin,
+        };
+    }
+
+    // The carrier's own window as a detail row, shown when the card built its own around the ETA.
+    _carrierWindowRow(item) {
+        const ov = this._carrierWindowOverride(item);
+        if (!ov || !ov.built) return '';
+        const [from, to] = CARRIER_TIME_SOURCES[item.carrier_type].window(item.raw || item);
+        if (!from || !to || isNaN(new Date(from)) || isNaN(new Date(to))) return '';
+        return `<div class="detail-row"><strong>${this._t('label_time_window')}:</strong> ${this._formatTime(from)} – ${this._formatTime(to)}</div>`;
+    }
+
     _expectedDeliveryParts(item) {
         if (!item.planned_from) return null;
+        const ov = this._carrierWindowOverride(item);
+        if (ov && ov.built) {
+            const dayPart = this._relativeDayLabel(ov.from) || `${this._t('expected_on')} ${this._formatDateOnly(ov.from)}`;
+            return { dayPart, timePart: `${this._t('between_time')} ${this._formatTime(ov.from)} ${this._t('step_info_transit_and')} ${this._formatTime(ov.to)}` };
+        }
+        if (ov) item = { ...item, planned_from: ov.from, planned_to: ov.to };
         // The parcel contract (ha-parcel-integrations PARCEL_CONTRACT.md, Nov 2026) stretches a
         // single moment to 23:59:59 the same day and a bare date to 00:00:00–23:59:59, both on
         // the carrier's own wall clock — read that from the string itself, not the browser zone.
@@ -7958,6 +8073,7 @@ class HaParcelCard extends HTMLElement {
                         ${!isLetter && sender ? `<div class="detail-row"><strong>${this._t('label_sender')}:</strong> ${this._escapeHtml(sender)}</div>` : ''}
                         ${!isLetter && item.receiver ? `<div class="detail-row"><strong>${this._t('label_receiver')}:</strong> ${item.receiver}</div>` : ''}
                         ${deliveryDetail}
+                        ${this._carrierWindowRow(item)}
                         ${pickupWaitDetail}
                         <div class="detail-row"><strong>${this._t('label_type')}:</strong> ${isLetter ? this._t('type_letter') : this._t('type_parcel')}</div>
                         ${!isLetter ? this._renderExtraDetailsSection(item) : ''}
