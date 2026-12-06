@@ -1,5 +1,15 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- **PostNL: "Add parcel"** — ha-postnl can now follow tracking codes without an account (one
+  entry per delivery postcode, `postnl.track_parcel` / `postnl.untrack_parcel`). The PostNL
+  preset declares that action, so "Add parcel" and "Remove from Home Assistant" appear once such
+  an entry exists; the postcode of the configured carrier goes along. Without one, nothing
+  changes: the button only shows while the integration offers the action.
+
 ## [2.0.8] — 2026-12-04
 
 ### Added
