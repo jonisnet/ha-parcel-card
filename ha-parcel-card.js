@@ -4478,7 +4478,11 @@ const STATUS_STEP_ORDER = ['registered', 'in_transit', 'out_for_delivery', 'deli
 const STATUS_STEP_ORDER_PICKUP = ['registered', 'in_transit', 'out_for_delivery', 'at_pickup_point', 'delivered'];
 
 const CARRIER_PRESETS = {
-    postnl:       { label: 'PostNL',                    icon: 'mdi:package-variant-closed', color: '#ed8c00', schema: 'canonical',     supports_letters: true,  sensor_slug: 'postnl' },
+    // ha-postnl can also follow codes without an account (postnl.track_parcel / untrack_parcel):
+    // one tracking hub per delivery postcode, so the postcode — the hub's entity slug, e.g.
+    // sensor.postnl_2000_incoming_parcels — goes along as postal_code.
+    postnl:       { label: 'PostNL',                    icon: 'mdi:package-variant-closed', color: '#ed8c00', schema: 'canonical',     supports_letters: true,  sensor_slug: 'postnl',
+                    track_parcel_service: { domain: 'postnl', field: 'tracking_code', supports_postal_code: true } },
     // The card type predates ha-dhl-nl's own domain (dhl_nl); integration_domain points the
     // update_contents call there.
     dhl:          { label: 'DHL NL',                      icon: 'mdi:package-variant-closed', color: '#ffcc00', schema: 'canonical',     supports_letters: false, sensor_slug: 'dhl', integration_domain: 'dhl_nl' },
