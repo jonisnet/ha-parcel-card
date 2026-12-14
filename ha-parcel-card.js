@@ -29,10 +29,29 @@ window.HAParcelCard.getLit = window.HAParcelCard.getLit || (() => {
     const LitElementRef = base ? Object.getPrototypeOf(base) : window.LitElement;
     const htmlRef = LitElementRef?.prototype?.html || window.html;
     const cssRef = LitElementRef?.prototype?.css || window.css;
-    cache = { LitElement: LitElementRef, html: htmlRef, css: cssRef };
-    return cache;
+    const found = { LitElement: LitElementRef, html: htmlRef, css: cssRef };
+    // Only remember a real result: cached `undefined` used to break the card for the rest of
+    // the page's life when it loaded before Home Assistant's own elements.
+    if (LitElementRef) cache = found;
+    return found;
   };
 })();
+
+// Resolves once Home Assistant's Lit base class can be found. A dashboard resource can run
+// before hui-masonry-view and friends are defined (cold start, a direct link, a tablet after a
+// restart); `class … extends undefined` then threw and the card and its editor never existed.
+window.HAParcelCard.whenLit = window.HAParcelCard.whenLit || (async () => {
+  const names = ["hui-masonry-view", "ha-panel-lovelace", "ha-app"];
+  for (let i = 0; i < 300; i++) {
+    const lit = window.HAParcelCard.getLit();
+    if (lit.LitElement) return lit;
+    await Promise.race([
+      ...names.map((n) => customElements.whenDefined(n)),
+      new Promise((r) => setTimeout(r, 100)),
+    ]);
+  }
+  return window.HAParcelCard.getLit();
+});
 
 window.HAParcelCard.getSelectValue = window.HAParcelCard.getSelectValue || ((ev, options = null) => {
   const detailValue = ev?.detail?.value;
@@ -66,8 +85,8 @@ window.HAParcelCard.getSelectValue = window.HAParcelCard.getSelectValue || ((ev,
 // ha-parcel-card
 // ============================================================
 
-(() => {
-const { LitElement, html, css } = window.HAParcelCard.getLit();
+(async () => {
+const { LitElement, html, css } = await window.HAParcelCard.whenLit();
 const CARD_VERSION = 'v2.0.9';
 console.info(`%c HA-PARCEL-CARD %c ${CARD_VERSION} `, 'color: white; background: #ed8c00; font-weight: bold;', 'color: #ed8c00; background: white; font-weight: bold;');
 

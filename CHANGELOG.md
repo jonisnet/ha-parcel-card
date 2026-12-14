@@ -4,6 +4,10 @@
 
 ### Fixed
 
+- **Card missing after a fresh load.** When the dashboard loaded the card before Home Assistant's
+  own elements were ready (a direct link, a wall tablet after a restart), the card and its editor
+  failed with "Class extends value undefined" until the page was refreshed. The card now waits
+  for them.
 - **Card editor:** a carrier panel now folds shut with one click instead of two.
 - **Card editor:** the YAML stays short. The editor no longer writes every default option
   (including the long built-in placeholder image) or its own panel state into the dashboard.
