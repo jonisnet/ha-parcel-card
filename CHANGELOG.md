@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.0.9] — 2026-12-14
+
+### Fixed
+
+- **Card editor:** a carrier panel now folds shut with one click instead of two.
+- **Card editor:** the YAML stays short. The editor no longer writes every default option
+  (including the long built-in placeholder image) or its own panel state into the dashboard.
+- **Card editor:** clearing the "days back" field while typing no longer saves an invalid value.
+- **Card editor:** the carrier picker label is translated.
+
 ## [2.0.8] — 2026-12-04
 
 ### Added

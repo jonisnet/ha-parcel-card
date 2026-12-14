@@ -68,7 +68,7 @@ window.HAParcelCard.getSelectValue = window.HAParcelCard.getSelectValue || ((ev,
 
 (() => {
 const { LitElement, html, css } = window.HAParcelCard.getLit();
-const CARD_VERSION = 'v2.0.8';
+const CARD_VERSION = 'v2.0.9';
 console.info(`%c HA-PARCEL-CARD %c ${CARD_VERSION} `, 'color: white; background: #ed8c00; font-weight: bold;', 'color: #ed8c00; background: white; font-weight: bold;');
 
 const DEFAULT_CARRIER_ICON = 'mdi:package-variant-closed';
@@ -8439,6 +8439,9 @@ class HaParcelCardEditor extends LitElement {
     }
 
     setConfig(config) {
+        // Which carrier panels are open is editor state only; keep it across the config echo
+        // from Home Assistant instead of writing it into the dashboard YAML.
+        const previousCarriers = this._config?.carriers || [];
         this._config = {
             title: 'Parcels',
             days_back: 90,
@@ -8466,13 +8469,47 @@ class HaParcelCardEditor extends LitElement {
         };
         if (!Array.isArray(this._config.carriers)) this._config.carriers = [];
         if (!this._config.layout_order) this._config.layout_order = ['header', 'animation', 'tabs', 'list'];
+        this._config.carriers = this._config.carriers.map((carrier, i) => {
+            const before = previousCarriers[i];
+            if (carrier && before && before.type === carrier.type && before._expanded !== undefined && carrier._expanded === undefined) {
+                return { ...carrier, _expanded: before._expanded };
+            }
+            return carrier;
+        });
+    }
+
+    // What actually goes into the dashboard: no editor-only state, and no option that just
+    // repeats its default (the first edit used to write every default, including the long
+    // built-in placeholder image).
+    _cleanConfig() {
+        const defaults = {
+            title: 'Parcels', days_back: 90, show_delivered: true, show_sent: true, show_letters: true,
+            show_animation: true, show_header: true, show_placeholder: true, show_tracking_link: true,
+            show_add_parcel: true, custom_name_scope: 'everyone', sort_order: 'auto',
+            show_extra_info_button: true, show_raw_data_button: true, show_remove_button: true,
+            show_contents: true, group_by_carrier: true, header_color: '', header_text_color: '',
+            placeholder_image: DEFAULT_PLACEHOLDER_IMAGE,
+        };
+        const out = {};
+        for (const [key, value] of Object.entries(this._config)) {
+            if (key in defaults && value === defaults[key]) continue;
+            if (key === 'layout_order' && JSON.stringify(value) === JSON.stringify(['header', 'animation', 'tabs', 'list'])) continue;
+            if (typeof value === 'number' && Number.isNaN(value)) continue;
+            out[key] = value;
+        }
+        out.carriers = (this._config.carriers || []).map((carrier) => {
+            const { _expanded, ...rest } = carrier || {};
+            void _expanded;
+            return rest;
+        });
+        return out;
     }
 
     _val(ev) { return window.HAParcelCard.getSelectValue(ev); }
 
     _emit() {
         this.dispatchEvent(new CustomEvent("config-changed", {
-            detail: { config: this._config }, bubbles: true, composed: true
+            detail: { config: this._cleanConfig() }, bubbles: true, composed: true
         }));
     }
 
@@ -8481,7 +8518,11 @@ class HaParcelCardEditor extends LitElement {
         const field = explicitField || ev.target?.dataset?.field;
         if (!field || !this._config) return;
         let value = this._val(ev);
-        if (new Set(['days_back']).has(field)) value = parseInt(value, 10);
+        if (new Set(['days_back']).has(field)) {
+            value = parseInt(value, 10);
+            // A cleared field while typing: keep the old value instead of saving NaN.
+            if (!Number.isFinite(value) || value < 1) return;
+        }
         if (new Set(['show_delivered','show_sent','show_letters','show_animation','show_header','show_placeholder','show_tracking_link','show_add_parcel','show_raw_status','group_by_carrier','show_extra_info_button','show_raw_data_button','show_remove_button','show_contents','show_sender_with_custom_name']).has(field))
             value = !!(ev.target?.checked ?? value);
         this._config = { ...this._config, [field]: value };
@@ -8585,7 +8626,7 @@ class HaParcelCardEditor extends LitElement {
 
     _toggleCarrierExpanded(index) {
         const carriers = [...(this._config.carriers || [])];
-        carriers[index] = { ...carriers[index], _expanded: !carriers[index]?._expanded };
+        carriers[index] = { ...carriers[index], _expanded: carriers[index]?._expanded === false };
         this._config = { ...this._config, carriers };
         this._emit();
     }
@@ -9296,7 +9337,7 @@ class HaParcelCardEditor extends LitElement {
                 <div class="carrier-card-body">
                     <ha-selector .hass=${this.hass}
                         .selector=${{ select: { options: CARRIER_TYPE_OPTIONS, mode: 'dropdown' } }}
-                        .value=${carrier.type || 'postnl'} .label=${"Carrier"}
+                        .value=${carrier.type || 'postnl'} .label=${this._t('add_parcel_carrier')}
                         @value-changed=${(ev) => this._carrierTypeChanged(index, ev)}></ha-selector>
 
                     ${carrier.type === 'custom' ? html`
