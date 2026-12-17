@@ -952,7 +952,7 @@
 <td><code>show_letters</code></td>
 <td>boolean</td>
 <td><code>true</code></td>
-<td>Show the Letters tab (PostNL only)</td>
+<td>Show the Letters tab (PostNL, bpost, USPS and DAO)</td>
 </tr>
 <tr>
 <td><code>default_tab</code></td>
@@ -1030,7 +1030,7 @@
 <td><code>show_remove_button</code></td>
 <td>boolean</td>
 <td><code>true</code></td>
-<td>Show a small "Remove" control in each parcel's detail panel. It offers <strong>Remove from Home Assistant</strong> (calls the carrier integration's <code>untrack_parcel</code> action, only offered when that integration has one) and <strong>Only from this card</strong> (hides the parcel in the card; the only choice for account-based carriers like PostNL or DPD). Removed parcels are remembered in the same place as custom names (<code>custom_name_scope</code>); for a non-admin user under <code>everyone</code> they are remembered in that browser only</td>
+<td>Show a small "Remove" control in each parcel's detail panel. It offers <strong>Remove from Home Assistant</strong> (calls the carrier integration's <code>untrack_parcel</code> action, only offered when that integration has one) and <strong>Only from this card</strong> (hides the parcel in the card; the only choice for account-based carriers like PostNL or DPD). Removed parcels are remembered in the same place as custom names (<code>custom_name_scope</code>); for a non-admin user under <code>everyone</code> they are remembered in that browser only. A <strong>Hidden parcels</strong> list at the bottom of the card brings them back with <strong>Show again</strong></td>
 </tr>
 <tr>
 <td><code>sort_order</code></td>
@@ -1178,7 +1178,7 @@
 <tr>
 <td><code>entity_letters</code></td>
 <td>string</td>
-<td>Sensor for PostNL letterbox mail (PostNL only)</td>
+<td>Sensor for letterbox mail (PostNL, bpost, USPS and DAO)</td>
 </tr>
 </tbody>
 </table>
@@ -1400,7 +1400,7 @@
 <td><code>dao</code></td>
 <td>DAO</td>
 <td><a href="https://github.com/ha-parcel-integrations/ha-dao">ha-parcel-integrations/ha-dao</a></td>
-<td style="text-align: center;">—</td>
+<td style="text-align: center;">✅</td>
 <td style="text-align: center;">✅</td>
 <td style="text-align: center;">✅</td>
 </tr>
@@ -1501,6 +1501,14 @@
 <td style="text-align: center;">✅</td>
 </tr>
 <tr>
+<td><code>equick</code></td>
+<td>Equick</td>
+<td><a href="https://github.com/ha-parcel-integrations/ha-equick">ha-parcel-integrations/ha-equick</a></td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
 <td><code>express_one</code></td>
 <td>Express One</td>
 <td><a href="https://github.com/ha-parcel-integrations/ha-express-one">ha-parcel-integrations/ha-express-one</a></td>
@@ -1586,6 +1594,14 @@
 <td><a href="https://github.com/ha-parcel-integrations/ha-ics-courier">ha-parcel-integrations/ha-ics-courier</a></td>
 <td style="text-align: center;">—</td>
 <td style="text-align: center;">—</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td><code>instabox</code></td>
+<td>Instabox</td>
+<td><a href="https://github.com/ha-parcel-integrations/ha-instabox">ha-parcel-integrations/ha-instabox</a></td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">✅</td>
 <td style="text-align: center;">✅</td>
 </tr>
 <tr>
@@ -1762,7 +1778,7 @@
 <td><a href="https://github.com/ha-parcel-integrations/ha-postnl">ha-parcel-integrations/ha-postnl</a></td>
 <td style="text-align: center;">✅</td>
 <td style="text-align: center;">✅</td>
-<td style="text-align: center;">—</td>
+<td style="text-align: center;">✅</td>
 </tr>
 <tr>
 <td><code>postnord</code></td>
@@ -1972,7 +1988,7 @@
 </div>
 <div class="admonition note">
 <p class="admonition-title">Generated from the card itself</p>
-<p>This table lists every carrier type the card knows, with each capability read from the carrier's own integration: <strong>Sent tab</strong> when it has an <code>outgoing_parcels</code> sensor, <strong>Add parcel from card</strong> when it has a <code>track_parcel</code> service, <strong>Letters</strong> for PostNL's MyMail, bpost's Mail Ahead and USPS Informed Delivery. Carriers without a Sent tab ignore <code>entity_outgoing</code>/<code>entity_outgoing_delivered</code>.</p>
+<p>This table lists every carrier type the card knows, with each capability read from the carrier's own integration: <strong>Sent tab</strong> when it has an <code>outgoing_parcels</code> sensor, <strong>Add parcel from card</strong> when it has a <code>track_parcel</code> service, <strong>Letters</strong> for PostNL's MyMail, bpost's Mail Ahead, USPS Informed Delivery and DAO's mailbox notices. Carriers without a Sent tab ignore <code>entity_outgoing</code>/<code>entity_outgoing_delivered</code>.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title"><code>dhl</code> vs <code>dhl_global</code></p>

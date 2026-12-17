@@ -956,7 +956,7 @@
 
 
 <h1 id="ha-parcel-card">HA Parcel Card<a class="headerlink" href="#ha-parcel-card" title="Permanent link">&para;</a></h1>
-<p>A multi-carrier parcel tracking card for Home Assistant. Track parcels from all 95 carriers of the <a href="https://github.com/ha-parcel-integrations">ha-parcel-integrations</a> family — PostNL, DHL, DPD, UPS, FedEx, USPS, GLS, bpost, La Poste, Evri and many more — in a single unified view, with support for letterbox mail images.</p>
+<p>A multi-carrier parcel tracking card for Home Assistant. Track parcels from all 97 carriers of the <a href="https://github.com/ha-parcel-integrations">ha-parcel-integrations</a> family — PostNL, DHL, DPD, UPS, FedEx, USPS, GLS, bpost, La Poste, Evri and many more — in a single unified view, with support for letterbox mail images.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>This card was created for the visual editor in Home Assistant. It is possible that the documentation is not complete for all features.</p>
@@ -969,7 +969,7 @@
 <h2 id="features">Features<a class="headerlink" href="#features" title="Permanent link">&para;</a></h2>
 <h3 id="parcel-tracking"><img alt="📦" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f4e6.svg" title=":package:" /> Parcel tracking<a class="headerlink" href="#parcel-tracking" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Multi-carrier</strong> — any of the 95 supported carriers side by side; add the same carrier multiple times for multiple accounts or hubs</li>
+<li><strong>Multi-carrier</strong> — any of the 97 supported carriers side by side; add the same carrier multiple times for multiple accounts or hubs</li>
 <li><strong>Automatic sensor names</strong> — enter only the account name; the card builds all sensor entity IDs automatically, for both known naming schemes</li>
 <li><strong>Four tabs</strong> — In Transit · Delivered · Sent · Letters</li>
 <li><strong>Split sections</strong> — both Sent and Letters are split into <em>Still to be delivered</em> and <em>Delivered</em></li>
@@ -982,14 +982,14 @@
 <h3 id="carrier-overview-popup">Carrier overview popup<a class="headerlink" href="#carrier-overview-popup" title="Permanent link">&para;</a></h3>
 <p>Click a carrier's logo in the multi-carrier combo banner to open a popup listing every item for that carrier — parcels and letters — across all four tabs, grouped by section. Clicking an item expands its details (tracking number, status, delivery type, tracking link) in place, using the same accordion behaviour as the main list, so the popup stays open while you browse.</p>
 <h3 id="remove-a-parcel">Remove a parcel<a class="headerlink" href="#remove-a-parcel" title="Permanent link">&para;</a></h3>
-<p>Every parcel's detail panel has a small <strong>Remove</strong> control — handy for a cancelled order that stays on "unknown" forever. <strong>Remove from Home Assistant</strong> calls the integration's own <code>untrack_parcel</code> action, so the integration stops tracking the code; it is only offered when the integration has that action. <strong>Only from this card</strong> hides the parcel in the card and works for every carrier, including account-based ones. Toggle it off with <code>show_remove_button: false</code>.</p>
+<p>Every parcel's detail panel has a small <strong>Remove</strong> control — handy for a cancelled order that stays on "unknown" forever. <strong>Remove from Home Assistant</strong> calls the integration's own <code>untrack_parcel</code> action, so the integration stops tracking the code; it is only offered when the integration has that action. <strong>Only from this card</strong> hides the parcel in the card and works for every carrier, including account-based ones. Hidden parcels are listed under <strong>Hidden parcels</strong> at the bottom of the card, each with a <strong>Show again</strong> button. Toggle it off with <code>show_remove_button: false</code>.</p>
 <h3 id="add-parcel-support">Add parcel support<a class="headerlink" href="#add-parcel-support" title="Permanent link">&para;</a></h3>
 <p>For every carrier whose integration has a <code>track_parcel</code> service — the tracking-code carriers, plus account-based ones that also accept a code, such as An Post, bpost, DHL and DPD — the card shows a "Add parcel" control that calls the integration's own <code>track_parcel</code> service directly — the parcel is genuinely registered with the integration, not just added to the card's own view. Toggle it off with <code>show_add_parcel: false</code> if you'd rather add parcels through the integration itself.</p>
 <p>Which carriers have it is listed under <a href="../configuration/#carrier-types">Carrier types</a>. Account-based integrations without such a service (PostNL, DHL NL, Vinted Go, ...) don't need it: every parcel on the account appears automatically.</p>
 <p>For GLS and Trunkrs, which can have multiple hubs (one per postal code), the carrier's configured <code>user</code> value is passed along automatically so the parcel lands on the right hub.</p>
 <h3 id="letterbox-mail"><img alt="📧" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f4e7.svg" title=":email:" /> Letterbox mail<a class="headerlink" href="#letterbox-mail" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>PostNL, bpost and USPS letters</strong> — dedicated tab with scan images matched automatically from <code>image.*</code> entities</li>
+<li><strong>PostNL, bpost, USPS and DAO letters</strong> — dedicated tab with scan images matched automatically from <code>image.*</code> entities (DAO sends a notice when mail is in your mailbox, without a scan)</li>
 <li><strong>Works across ha-postnl versions</strong> — matching is based on the <code>mailitem-xxx</code> ID, not the entity name, so it survives integration updates</li>
 </ul>
 <h3 id="visual-interface"><img alt="🎨" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f3a8.svg" title=":art:" /> Visual interface<a class="headerlink" href="#visual-interface" title="Permanent link">&para;</a></h3>
