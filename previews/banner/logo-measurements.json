@@ -3135,6 +3135,72 @@
         0
       ],
       "appIcon": true
+    },
+    {
+      "type": "equick",
+      "file": "images/equick/equick-logo.png",
+      "sha256": "9c1c5c2909e362ba5e70a9c96670421ddc8e99b3cb71cc5f4a9d51b4ea0f81d5",
+      "sampledSize": [
+        768,
+        768
+      ],
+      "alphaBounds": {
+        "x": 0,
+        "y": 0,
+        "right": 768,
+        "bottom": 768,
+        "count": 587228
+      },
+      "inkBounds": {
+        "x": 0,
+        "y": 0,
+        "right": 768,
+        "bottom": 768,
+        "count": 558402
+      },
+      "normalized": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        0.94673,
+        0.92871
+      ],
+      "appIcon": true
+    },
+    {
+      "type": "instabox",
+      "file": "images/instabox/instabox-logo.png",
+      "sha256": "a3379a5f90c97c4a83a165701d4c77163b63261b611395fe86d306014f68e69e",
+      "sampledSize": [
+        768,
+        768
+      ],
+      "alphaBounds": {
+        "x": 0,
+        "y": 0,
+        "right": 768,
+        "bottom": 768,
+        "count": 589824
+      },
+      "inkBounds": {
+        "x": 0,
+        "y": 0,
+        "right": 768,
+        "bottom": 768,
+        "count": 511211
+      },
+      "normalized": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        0.86672,
+        0
+      ],
+      "appIcon": true
     }
   ]
 }

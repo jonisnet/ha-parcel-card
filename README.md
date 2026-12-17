@@ -20,7 +20,7 @@
 [![Sponsor](https://img.shields.io/badge/sponsor-ea4aaa?style=flat-square&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/jonisnet)
 [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-FFDD00?style=flat-square&logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/jonisnet)
 
-**Track parcels from all 95 carriers of the [ha-parcel-integrations](https://github.com/ha-parcel-integrations) family — PostNL, DHL, DPD, UPS, FedEx, USPS, GLS, bpost, La Poste, Evri and many more — in a single Home Assistant card** — with illustrated delivery scenes in every carrier's own colour, letter scans you can zoom into, automatic sensor detection, an "Add parcel" control for account-less carriers, and a full visual editor.
+**Track parcels from all 97 carriers of the [ha-parcel-integrations](https://github.com/ha-parcel-integrations) family — PostNL, DHL, DPD, UPS, FedEx, USPS, GLS, bpost, La Poste, Evri and many more — in a single Home Assistant card** — with illustrated delivery scenes in every carrier's own colour, letter scans you can zoom into, automatic sensor detection, an "Add parcel" control for account-less carriers, and a full visual editor.
 
 📖 **Full documentation, configuration reference and screenshots:** **[jonisnet.github.io/ha-parcel-card](https://jonisnet.github.io/ha-parcel-card/)**
 
@@ -41,7 +41,7 @@
 
 ## Features
 
-- **Multi-carrier** — any of the 95 supported carriers side by side in one card, each with its own logo and brand colour
+- **Multi-carrier** — any of the 97 supported carriers side by side in one card, each with its own logo and brand colour
 - **Illustrated delivery tracker for every carrier** — Registered · Sorting centre · Out for delivery · Delivered, with an extra Pickup point step when applicable. One set of scenes, drawn in each carrier's own colour and carrying its logo; works on a bare Home Assistant, and uses [custom-brand-icons](https://github.com/elax46/custom-brand-icons) logos when you have them
 - **Logos straight from your integrations** — carriers without their own card artwork show the icon their integration ships (Home Assistant 2026.3+), so a newly added carrier brings its logo along
 - **Four tabs** — In Transit · Delivered · Sent · Letters, with parcel details, barcode and a direct tracking link. Pick the tab the card opens on with `default_tab`, or link straight to one with `?parcel_tab=post` — handy from a notification
@@ -49,7 +49,7 @@
 - **Add a parcel from the card** — every carrier whose integration has a `track_parcel` service gets an "Add parcel" control that registers a new Track & Trace number directly; see [Add parcel support](#add-parcel-support) below
 - **Custom parcel names** — give any parcel a short label of your own (e.g. "Birthday gift") right from its detail panel, instead of just a tracking code (where the integration has an `update_contents` action, the label is saved there as the parcel's contents too); shared instance-wide with live updates by default, or scope it to just you or just this browser — see `custom_name_scope`
 - **Flexible sorting & grouping** — soonest-arriving parcel on top by default, or pin newest/oldest-first everywhere; group parcels by carrier or show one flat, interleaved list — see `sort_order`/`group_by_carrier`
-- **Letterbox mail** — PostNL letters get their own tab with scan images you can pinch or double-tap to zoom into, matched automatically and resilient to ha-postnl updates
+- **Letterbox mail** — PostNL, bpost, USPS and DAO letters get their own tab with scan images you can pinch or double-tap to zoom into, matched automatically and resilient to ha-postnl updates
 - **Full visual editor** — no YAML required, with auto sensor detection, a media browser for custom images, a colour picker and live preview
 - **Carrier banner** — with two or more carriers configured, the card shows just your carriers as equal tiles that follow your light or dark theme; tap one to see all its parcels
 - **Updates itself** — after an update an already-open dashboard reloads once by itself; no more clearing the browser cache
@@ -73,7 +73,7 @@ Every carrier gets the same five scenes, in its own colour and with its own logo
 
 <img src="https://raw.githubusercontent.com/jonisnet/ha-parcel-card/main/images/v2-carriers-light.png" alt="Delivery scenes for PostNL, DHL, UPS, FedEx, La Poste and GLS">
 
-All 95 carriers side by side, plus more screenshots and examples: [jonisnet.github.io/ha-parcel-card/card/screenshots](https://jonisnet.github.io/ha-parcel-card/card/screenshots/)
+All 97 carriers side by side, plus more screenshots and examples: [jonisnet.github.io/ha-parcel-card/card/screenshots](https://jonisnet.github.io/ha-parcel-card/card/screenshots/)
 
 ---
 
@@ -112,7 +112,7 @@ via `type: custom`, no code changes needed here. See **[the integration contract
 | **Correos** | [ha-parcel-integrations/ha-correos](https://github.com/ha-parcel-integrations/ha-correos) | ✅ | — | — |
 | **CTT** | [ha-parcel-integrations/ha-ctt](https://github.com/ha-parcel-integrations/ha-ctt) | ✅ | — | — |
 | **Danske Fragtmænd** | [ha-parcel-integrations/ha-danske-fragtmaend](https://github.com/ha-parcel-integrations/ha-danske-fragtmaend) | ✅ | — | — |
-| **DAO** | [ha-parcel-integrations/ha-dao](https://github.com/ha-parcel-integrations/ha-dao) | ✅ | ✅ | — |
+| **DAO** | [ha-parcel-integrations/ha-dao](https://github.com/ha-parcel-integrations/ha-dao) | ✅ | ✅ | ✅ |
 | **Delhivery** | [ha-parcel-integrations/ha-delhivery](https://github.com/ha-parcel-integrations/ha-delhivery) | ✅ | — | — |
 | **DHL** | [ha-parcel-integrations/ha-dhl](https://github.com/ha-parcel-integrations/ha-dhl) | ✅ | ✅ | — |
 | **DHL NL** | [ha-parcel-integrations/ha-dhl-nl](https://github.com/ha-parcel-integrations/ha-dhl-nl) | — | ✅ | — |
@@ -125,6 +125,7 @@ via `type: custom`, no code changes needed here. See **[the integration contract
 | **ELTA Courier** | [ha-parcel-integrations/ha-elta-courier](https://github.com/ha-parcel-integrations/ha-elta-courier) | ✅ | — | — |
 | **eMile** | [ha-parcel-integrations/ha-emile](https://github.com/ha-parcel-integrations/ha-emile) | ✅ | — | — |
 | **Evri** | [ha-parcel-integrations/ha-evri](https://github.com/ha-parcel-integrations/ha-evri) | ✅ | ✅ | — |
+| **Equick** | [ha-parcel-integrations/ha-equick](https://github.com/ha-parcel-integrations/ha-equick) | ✅ | — | — |
 | **Express One** | [ha-parcel-integrations/ha-express-one](https://github.com/ha-parcel-integrations/ha-express-one) | ✅ | — | — |
 | **FAN Courier** | [ha-parcel-integrations/ha-fan-courier](https://github.com/ha-parcel-integrations/ha-fan-courier) | ✅ | — | — |
 | **FedEx** | [ha-parcel-integrations/ha-fedex](https://github.com/ha-parcel-integrations/ha-fedex) | ✅ | — | — |
@@ -137,6 +138,7 @@ via `type: custom`, no code changes needed here. See **[the integration contract
 | **Hrvatska pošta** | [ha-parcel-integrations/ha-hrvatska-posta](https://github.com/ha-parcel-integrations/ha-hrvatska-posta) | ✅ | — | — |
 | **ICS Courier** | [ha-parcel-integrations/ha-ics-courier](https://github.com/ha-parcel-integrations/ha-ics-courier) | ✅ | — | — |
 | **InPost** | [ha-parcel-integrations/ha-inpost](https://github.com/ha-parcel-integrations/ha-inpost) | ✅ | — | — |
+| **Instabox** | [ha-parcel-integrations/ha-instabox](https://github.com/ha-parcel-integrations/ha-instabox) | ✅ | ✅ | — |
 | **La Poste** | [ha-parcel-integrations/ha-laposte](https://github.com/ha-parcel-integrations/ha-laposte) | ✅ | — | — |
 | **Magyar Posta** | [ha-parcel-integrations/ha-magyar-posta](https://github.com/ha-parcel-integrations/ha-magyar-posta) | ✅ | — | — |
 | **Matkahuolto** | [ha-parcel-integrations/ha-matkahuolto](https://github.com/ha-parcel-integrations/ha-matkahuolto) | ✅ | — | — |
@@ -157,7 +159,7 @@ via `type: custom`, no code changes needed here. See **[the integration contract
 | **Poste Italiane** | [ha-parcel-integrations/ha-poste-italiane](https://github.com/ha-parcel-integrations/ha-poste-italiane) | ✅ | — | — |
 | **Posten Bring** | [ha-parcel-integrations/ha-posten-bring](https://github.com/ha-parcel-integrations/ha-posten-bring) | — | ✅ | — |
 | **Posti** | [ha-parcel-integrations/ha-posti](https://github.com/ha-parcel-integrations/ha-posti) | ✅ | — | — |
-| **PostNL** | [ha-parcel-integrations/ha-postnl](https://github.com/ha-parcel-integrations/ha-postnl) | — | ✅ | ✅ |
+| **PostNL** | [ha-parcel-integrations/ha-postnl](https://github.com/ha-parcel-integrations/ha-postnl) | ✅ | ✅ | ✅ |
 | **PostNord** | [ha-parcel-integrations/ha-postnord](https://github.com/ha-parcel-integrations/ha-postnord) | ✅ | ✅ | — |
 | **Pošta Slovenije** | [ha-parcel-integrations/ha-posta-slovenije](https://github.com/ha-parcel-integrations/ha-posta-slovenije) | ✅ | ✅ | — |
 | **Pošta Srbije** | [ha-parcel-integrations/ha-posta-srbije](https://github.com/ha-parcel-integrations/ha-posta-srbije) | ✅ | — | — |

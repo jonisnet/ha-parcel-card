@@ -87,7 +87,7 @@ window.HAParcelCard.getSelectValue = window.HAParcelCard.getSelectValue || ((ev,
 
 (async () => {
 const { LitElement, html, css } = await window.HAParcelCard.whenLit();
-const CARD_VERSION = 'v2.0.9';
+const CARD_VERSION = 'v2.0.10';
 console.info(`%c HA-PARCEL-CARD %c ${CARD_VERSION} `, 'color: white; background: #ed8c00; font-weight: bold;', 'color: #ed8c00; background: white; font-weight: bold;');
 
 const DEFAULT_CARRIER_ICON = 'mdi:package-variant-closed';
@@ -251,7 +251,6 @@ const TRANSLATIONS = {
         austrian_post_account_help: 'Austrian Post has no account or postal code — leave this field empty; the sensors are named sensor.oesterreichische_post_*.',
         helthjem_account_help: 'Helthjem has no account or postal code — leave this field empty; the sensors are named sensor.helthjem_*.',
         dynalogic_account_help: 'Dynalogic has no account or postal code — leave this field empty; the sensors are named sensor.dynalogic_*.',
-        budbee_account_help: 'Budbee has no account or postal code — leave this field empty; the sensors are named sensor.budbee_*.',
         nova_post_account_help: 'Nova Post has no account or postal code — leave this field empty; the sensors are named sensor.nova_post_*.',
         delhivery_account_help: 'Delhivery has no account or postal code — leave this field empty; the sensors are named sensor.delhivery_*.',
         sunyou_account_help: 'SunYou has no account or postal code — leave this field empty; the sensors are named sensor.sunyou_*.',
@@ -263,6 +262,7 @@ const TRANSLATIONS = {
         postal_code_account_help: '{carrier} has no account — enter the postal code you set up the integration with.',
         hub_account_help: '{carrier} works with an account or with postal-code hubs — pick the detected account, or for a hub enter its postal code (needed for "+ Add parcel" when you have more than one hub).',
         country_account_help: '{carrier} has one entry per country — pick the detected country (for example croatia); the sensors are named sensor.{slug}_<country>_*.',
+        codes_hub_account_help: '{carrier} works with an account or with tracking codes — pick the detected account, or enter tracking_codes for the parcels you add by code; the sensors are named sensor.{slug}_<account>_*.',
         show_add_parcel: 'Show "Add parcel" on the card',
         add_parcel_toggle: 'Add parcel',
         add_parcel_carrier: 'Carrier',
@@ -279,7 +279,7 @@ const TRANSLATIONS = {
         entity_outgoing_delivered: 'Sent delivered entity (outgoing delivered)',
         entity_letters: 'Letters entity',
         letters_entity_help: 'Letter scan images (image.* entities) are matched automatically by date.',
-        no_letters_support: 'Letters are supported for PostNL and bpost.',
+        no_letters_support: 'Letters are supported for PostNL, bpost, USPS and DAO.',
         no_outgoing_support: 'Sent parcels are not supported for this carrier.',
         adv_appearance: 'Advanced: override appearance',
         label_icon: 'Icon (mdi:...)',
@@ -319,6 +319,8 @@ const TRANSLATIONS = {
         remove_parcel: 'Remove',
         remove_from_ha: 'Remove from Home Assistant',
         remove_from_card: 'Only from this card',
+        hidden_parcels: 'Hidden parcels ({count})',
+        restore_parcel: 'Show again',
         show_remove_button: 'Show remove button per parcel',
         from_time: 'from {time}',
         expected_between_days: 'Expected between {from} and {to}',
@@ -456,7 +458,6 @@ const TRANSLATIONS = {
         austrian_post_account_help: 'Austrian Post heeft geen account of postcode — laat dit veld leeg; de sensoren heten sensor.oesterreichische_post_*.',
         helthjem_account_help: 'Helthjem heeft geen account of postcode — laat dit veld leeg; de sensoren heten sensor.helthjem_*.',
         dynalogic_account_help: 'Dynalogic heeft geen account of postcode — laat dit veld leeg; de sensoren heten sensor.dynalogic_*.',
-        budbee_account_help: 'Budbee heeft geen account of postcode — laat dit veld leeg; de sensoren heten sensor.budbee_*.',
         nova_post_account_help: 'Nova Post heeft geen account of postcode — laat dit veld leeg; de sensoren heten sensor.nova_post_*.',
         delhivery_account_help: 'Delhivery heeft geen account of postcode — laat dit veld leeg; de sensoren heten sensor.delhivery_*.',
         sunyou_account_help: 'SunYou heeft geen account of postcode — laat dit veld leeg; de sensoren heten sensor.sunyou_*.',
@@ -468,6 +469,7 @@ const TRANSLATIONS = {
         postal_code_account_help: '{carrier} heeft geen account — vul de postcode in waarmee je de integratie hebt ingesteld.',
         hub_account_help: '{carrier} werkt met een account of met postcode-hubs — kies het gevonden account, of vul bij een hub de postcode in (nodig voor "+ Pakket toevoegen" als je meer dan één hub hebt).',
         country_account_help: '{carrier} heeft één invoer per land — kies het gevonden land (bijvoorbeeld croatia); de sensoren heten sensor.{slug}_<land>_*.',
+        codes_hub_account_help: '{carrier} werkt met een account of met trackingcodes — kies het gevonden account, of vul tracking_codes in voor de pakketten die je zelf met een code toevoegt; de sensoren heten sensor.{slug}_<account>_*.',
         show_add_parcel: 'Toon "Pakket toevoegen" op de kaart',
         add_parcel_toggle: 'Pakket toevoegen',
         add_parcel_carrier: 'Dienst',
@@ -484,7 +486,7 @@ const TRANSLATIONS = {
         entity_outgoing_delivered: 'Verzonden Bezorgd Entity (outgoing delivered)',
         entity_letters: 'Post / Brieven Entity (letters)',
         letters_entity_help: 'Brief-afbeeldingen (image.* entiteiten) worden automatisch gekoppeld op datum.',
-        no_letters_support: 'Post/Brieven wordt ondersteund voor PostNL en bpost.',
+        no_letters_support: 'Post/Brieven wordt ondersteund voor PostNL, bpost, USPS en DAO.',
         no_outgoing_support: 'Verzonden pakketten worden niet ondersteund voor deze carrier.',
         adv_appearance: 'Geavanceerd: uiterlijk overschrijven',
         label_icon: 'Icoon (mdi:...)',
@@ -524,6 +526,8 @@ const TRANSLATIONS = {
         remove_parcel: 'Verwijderen',
         remove_from_ha: 'Uit Home Assistant verwijderen',
         remove_from_card: 'Alleen uit de kaart',
+        hidden_parcels: 'Verborgen pakketten ({count})',
+        restore_parcel: 'Weer tonen',
         show_remove_button: 'Verwijderknop per pakket tonen',
         from_time: 'vanaf {time}',
         expected_between_days: 'Verwacht tussen {from} en {to}',
@@ -662,7 +666,6 @@ const TRANSLATIONS = {
         austrian_post_account_help: 'Austrian Post няма акаунт или пощенски код — оставете това поле празно; сензорите се наричат sensor.oesterreichische_post_*.',
         helthjem_account_help: 'Helthjem няма акаунт или пощенски код — оставете това поле празно; сензорите се наричат sensor.helthjem_*.',
         dynalogic_account_help: 'Dynalogic няма акаунт или пощенски код — оставете това поле празно; сензорите се наричат sensor.dynalogic_*.',
-        budbee_account_help: 'Budbee няма акаунт или пощенски код — оставете това поле празно; сензорите се наричат sensor.budbee_*.',
         nova_post_account_help: 'Nova Post няма акаунт или пощенски код — оставете това поле празно; сензорите се наричат sensor.nova_post_*.',
         delhivery_account_help: 'Delhivery няма акаунт или пощенски код — оставете това поле празно; сензорите се наричат sensor.delhivery_*.',
         sunyou_account_help: 'SunYou няма акаунт или пощенски код — оставете това поле празно; сензорите се наричат sensor.sunyou_*.',
@@ -674,6 +677,7 @@ const TRANSLATIONS = {
         postal_code_account_help: '{carrier} няма акаунт — въведете пощенския код, с който сте настроили интеграцията.',
         hub_account_help: '{carrier} работи с акаунт или с хъбове по пощенски код — изберете открития акаунт или за хъб въведете неговия пощенски код (нужен за „+ Добави пратка“, ако имате повече от един хъб).',
         country_account_help: '{carrier} има по един запис за всяка държава — изберете откритата държава (например bulgaria); сензорите се казват sensor.{slug}_<държава>_*.',
+        codes_hub_account_help: '{carrier} работи с акаунт или с кодове за проследяване — изберете открития акаунт или въведете tracking_codes за пратките, които добавяте с код; сензорите се казват sensor.{slug}_<акаунт>_*.',
         show_add_parcel: 'Показвай "Добави пратка" на картата',
         add_parcel_toggle: 'Добави пратка',
         add_parcel_carrier: 'Превозвач',
@@ -690,7 +694,7 @@ const TRANSLATIONS = {
         entity_outgoing_delivered: 'Обект Доставени изпратени (изходящи доставени)',
         entity_letters: 'Обект Писма',
         letters_entity_help: 'Сканираните изображения на писмата (обекти image.*) се съпоставят автоматично по дата.',
-        no_letters_support: 'Писмата се поддържат за PostNL и bpost.',
+        no_letters_support: 'Писмата се поддържат за PostNL, bpost, USPS и DAO.',
         no_outgoing_support: 'Изпратените пратки не се поддържат за този превозвач.',
         adv_appearance: 'Разширено: замяна на изгледа',
         label_icon: 'Икона (mdi:...)',
@@ -730,6 +734,8 @@ const TRANSLATIONS = {
         remove_parcel: 'Премахни',
         remove_from_ha: 'Премахни от Home Assistant',
         remove_from_card: 'Само от картата',
+        hidden_parcels: 'Скрити пратки ({count})',
+        restore_parcel: 'Покажи отново',
         show_remove_button: 'Показвай бутон за премахване на всяка пратка',
         from_time: 'от {time}',
         expected_between_days: 'Очаквана между {from} и {to}',
@@ -868,7 +874,6 @@ const TRANSLATIONS = {
         austrian_post_account_help: 'Rakouská pošta nemá účet ani PSČ — ponechte toto pole prázdné; senzory se jmenují sensor.oesterreichische_post_*.',
         helthjem_account_help: 'Helthjem nemá účet ani PSČ — ponechte toto pole prázdné; senzory se jmenují sensor.helthjem_*.',
         dynalogic_account_help: 'Dynalogic nemá účet ani PSČ — ponechte toto pole prázdné; senzory se jmenují sensor.dynalogic_*.',
-        budbee_account_help: 'Budbee nemá účet ani PSČ — ponechte toto pole prázdné; senzory se jmenují sensor.budbee_*.',
         nova_post_account_help: 'Nova Post nemá účet ani PSČ — ponechte toto pole prázdné; senzory se jmenují sensor.nova_post_*.',
         delhivery_account_help: 'Delhivery nemá účet ani PSČ — ponechte toto pole prázdné; senzory se jmenují sensor.delhivery_*.',
         sunyou_account_help: 'SunYou nemá účet ani PSČ — ponechte toto pole prázdné; senzory se jmenují sensor.sunyou_*.',
@@ -880,6 +885,7 @@ const TRANSLATIONS = {
         postal_code_account_help: '{carrier} nemá účet — zadejte PSČ, se kterým jste integraci nastavili.',
         hub_account_help: '{carrier} funguje s účtem nebo s huby podle PSČ — vyberte nalezený účet, nebo u hubu zadejte jeho PSČ (potřebné pro „+ Přidat zásilku“, pokud máte více hubů).',
         country_account_help: '{carrier} má jednu položku pro každou zemi — vyberte nalezenou zemi (například croatia); senzory se jmenují sensor.{slug}_<země>_*.',
+        codes_hub_account_help: '{carrier} funguje s účtem nebo se sledovacími čísly — vyberte nalezený účet, nebo zadejte tracking_codes pro zásilky, které přidáváte podle čísla; senzory se jmenují sensor.{slug}_<účet>_*.',
         show_add_parcel: 'Zobrazit "Přidat zásilku" na kartě',
         add_parcel_toggle: 'Přidat zásilku',
         add_parcel_carrier: 'Dopravce',
@@ -896,7 +902,7 @@ const TRANSLATIONS = {
         entity_outgoing_delivered: 'Entita Doručené odeslané (odchozí doručené)',
         entity_letters: 'Entita Dopisy',
         letters_entity_help: 'Obrázky skenů dopisů (entity image.*) jsou automaticky párovány podle data.',
-        no_letters_support: 'Dopisy jsou podporovány pro PostNL a bpost.',
+        no_letters_support: 'Dopisy jsou podporovány pro PostNL, bpost, USPS a DAO.',
         no_outgoing_support: 'Odeslané zásilky nejsou u tohoto dopravce podporovány.',
         adv_appearance: 'Pokročilé: přepsání vzhledu',
         label_icon: 'Ikona (mdi:...)',
@@ -936,6 +942,8 @@ const TRANSLATIONS = {
         remove_parcel: 'Odebrat',
         remove_from_ha: 'Odebrat z Home Assistantu',
         remove_from_card: 'Jen z karty',
+        hidden_parcels: 'Skryté zásilky ({count})',
+        restore_parcel: 'Znovu zobrazit',
         show_remove_button: 'Zobrazit u každé zásilky tlačítko pro odebrání',
         from_time: 'od {time}',
         expected_between_days: 'Očekáváno mezi {from} a {to}',
@@ -1074,7 +1082,6 @@ const TRANSLATIONS = {
         austrian_post_account_help: 'Det østrigske postvæsen har ingen konto eller postnummer — lad dette felt være tomt; sensorerne hedder sensor.oesterreichische_post_*.',
         helthjem_account_help: 'Helthjem har ingen konto eller postnummer — lad dette felt være tomt; sensorerne hedder sensor.helthjem_*.',
         dynalogic_account_help: 'Dynalogic har ingen konto eller postnummer — lad dette felt være tomt; sensorerne hedder sensor.dynalogic_*.',
-        budbee_account_help: 'Budbee har ingen konto eller postnummer — lad dette felt være tomt; sensorerne hedder sensor.budbee_*.',
         nova_post_account_help: 'Nova Post har ingen konto eller postnummer — lad dette felt være tomt; sensorerne hedder sensor.nova_post_*.',
         delhivery_account_help: 'Delhivery har ingen konto eller postnummer — lad dette felt være tomt; sensorerne hedder sensor.delhivery_*.',
         sunyou_account_help: 'SunYou har ingen konto eller postnummer — lad dette felt være tomt; sensorerne hedder sensor.sunyou_*.',
@@ -1086,6 +1093,7 @@ const TRANSLATIONS = {
         postal_code_account_help: '{carrier} har ingen konto — indtast det postnummer, du satte integrationen op med.',
         hub_account_help: '{carrier} virker med en konto eller med postnummer-hubs — vælg den fundne konto, eller indtast hubbens postnummer (nødvendigt for "+ Tilføj pakke", når du har mere end én hub).',
         country_account_help: '{carrier} har én post pr. land — vælg det fundne land (for eksempel croatia); sensorerne hedder sensor.{slug}_<land>_*.',
+        codes_hub_account_help: '{carrier} virker med en konto eller med trackingkoder — vælg den fundne konto, eller skriv tracking_codes for de pakker, du selv tilføjer med en kode; sensorerne hedder sensor.{slug}_<konto>_*.',
         show_add_parcel: 'Vis "Tilføj pakke" på kortet',
         add_parcel_toggle: 'Tilføj pakke',
         add_parcel_carrier: 'Transportør',
@@ -1102,7 +1110,7 @@ const TRANSLATIONS = {
         entity_outgoing_delivered: 'Entitet Leveret sendt (udgående leveret)',
         entity_letters: 'Entitet Breve',
         letters_entity_help: 'Scannede brevbilleder (image.*-entiteter) matches automatisk efter dato.',
-        no_letters_support: 'Breve understøttes for PostNL og bpost.',
+        no_letters_support: 'Breve understøttes for PostNL, bpost, USPS og DAO.',
         no_outgoing_support: 'Sendte pakker understøttes ikke for denne transportør.',
         adv_appearance: 'Avanceret: tilsidesæt udseende',
         label_icon: 'Ikon (mdi:...)',
@@ -1142,6 +1150,8 @@ const TRANSLATIONS = {
         remove_parcel: 'Fjern',
         remove_from_ha: 'Fjern fra Home Assistant',
         remove_from_card: 'Kun fra kortet',
+        hidden_parcels: 'Skjulte pakker ({count})',
+        restore_parcel: 'Vis igen',
         show_remove_button: 'Vis fjern-knap for hver pakke',
         from_time: 'fra {time}',
         expected_between_days: 'Forventet mellem {from} og {to}',
@@ -1280,7 +1290,6 @@ const TRANSLATIONS = {
         austrian_post_account_help: 'Die Österreichische Post hat kein Konto oder Postleitzahl — lasse dieses Feld leer; die Sensoren heißen sensor.oesterreichische_post_*.',
         helthjem_account_help: 'Helthjem hat kein Konto oder Postleitzahl — lasse dieses Feld leer; die Sensoren heißen sensor.helthjem_*.',
         dynalogic_account_help: 'Dynalogic hat kein Konto oder Postleitzahl — lasse dieses Feld leer; die Sensoren heißen sensor.dynalogic_*.',
-        budbee_account_help: 'Budbee hat kein Konto oder Postleitzahl — lasse dieses Feld leer; die Sensoren heißen sensor.budbee_*.',
         nova_post_account_help: 'Nova Post hat kein Konto oder Postleitzahl — lasse dieses Feld leer; die Sensoren heißen sensor.nova_post_*.',
         delhivery_account_help: 'Delhivery hat kein Konto oder Postleitzahl — lasse dieses Feld leer; die Sensoren heißen sensor.delhivery_*.',
         sunyou_account_help: 'SunYou hat kein Konto oder Postleitzahl — lasse dieses Feld leer; die Sensoren heißen sensor.sunyou_*.',
@@ -1292,6 +1301,7 @@ const TRANSLATIONS = {
         postal_code_account_help: '{carrier} hat kein Konto — gib die Postleitzahl ein, mit der du die Integration eingerichtet hast.',
         hub_account_help: '{carrier} funktioniert mit einem Konto oder mit Postleitzahl-Hubs — wähle das erkannte Konto oder gib bei einem Hub dessen Postleitzahl ein (nötig für "+ Paket hinzufügen", wenn du mehr als einen Hub hast).',
         country_account_help: '{carrier} hat einen Eintrag pro Land — wähle das gefundene Land (zum Beispiel croatia); die Sensoren heißen sensor.{slug}_<land>_*.',
+        codes_hub_account_help: '{carrier} funktioniert mit einem Konto oder mit Sendungsnummern — wähle das gefundene Konto oder gib tracking_codes für die Pakete ein, die du per Nummer hinzufügst; die Sensoren heißen sensor.{slug}_<konto>_*.',
         show_add_parcel: '"Paket hinzufügen" auf der Karte anzeigen',
         add_parcel_toggle: 'Paket hinzufügen',
         add_parcel_carrier: 'Zustelldienst',
@@ -1308,7 +1318,7 @@ const TRANSLATIONS = {
         entity_outgoing_delivered: 'Entität Versendet Zugestellt (outgoing delivered)',
         entity_letters: 'Entität Post/Briefe',
         letters_entity_help: 'Brief-Scanbilder (image.*-Entitäten) werden automatisch nach Datum zugeordnet.',
-        no_letters_support: 'Post/Briefe wird für PostNL und bpost unterstützt.',
+        no_letters_support: 'Post/Briefe wird für PostNL, bpost, USPS und DAO unterstützt.',
         no_outgoing_support: 'Versendete Pakete werden für diesen Zustelldienst nicht unterstützt.',
         adv_appearance: 'Erweitert: Erscheinungsbild überschreiben',
         label_icon: 'Symbol (mdi:...)',
@@ -1348,6 +1358,8 @@ const TRANSLATIONS = {
         remove_parcel: 'Entfernen',
         remove_from_ha: 'Aus Home Assistant entfernen',
         remove_from_card: 'Nur aus der Karte',
+        hidden_parcels: 'Ausgeblendete Pakete ({count})',
+        restore_parcel: 'Wieder anzeigen',
         show_remove_button: 'Entfernen-Schaltfläche pro Paket anzeigen',
         from_time: 'ab {time}',
         expected_between_days: 'Erwartet zwischen {from} und {to}',
@@ -1486,7 +1498,6 @@ const TRANSLATIONS = {
         austrian_post_account_help: 'Correos de Austria no tiene cuenta ni código postal — deja este campo vacío; los sensores se llaman sensor.oesterreichische_post_*.',
         helthjem_account_help: 'Helthjem no tiene cuenta ni código postal — deja este campo vacío; los sensores se llaman sensor.helthjem_*.',
         dynalogic_account_help: 'Dynalogic no tiene cuenta ni código postal — deja este campo vacío; los sensores se llaman sensor.dynalogic_*.',
-        budbee_account_help: 'Budbee no tiene cuenta ni código postal — deja este campo vacío; los sensores se llaman sensor.budbee_*.',
         nova_post_account_help: 'Nova Post no tiene cuenta ni código postal — deja este campo vacío; los sensores se llaman sensor.nova_post_*.',
         delhivery_account_help: 'Delhivery no tiene cuenta ni código postal — deja este campo vacío; los sensores se llaman sensor.delhivery_*.',
         sunyou_account_help: 'SunYou no tiene cuenta ni código postal — deja este campo vacío; los sensores se llaman sensor.sunyou_*.',
@@ -1498,6 +1509,7 @@ const TRANSLATIONS = {
         postal_code_account_help: '{carrier} no tiene cuenta: introduce el código postal con el que configuraste la integración.',
         hub_account_help: '{carrier} funciona con una cuenta o con hubs por código postal: elige la cuenta detectada o, para un hub, introduce su código postal (necesario para «+ Añadir paquete» si tienes más de un hub).',
         country_account_help: '{carrier} tiene una entrada por país — elige el país detectado (por ejemplo croatia); los sensores se llaman sensor.{slug}_<país>_*.',
+        codes_hub_account_help: '{carrier} funciona con una cuenta o con códigos de seguimiento — elige la cuenta detectada o escribe tracking_codes para los paquetes que añades por código; los sensores se llaman sensor.{slug}_<cuenta>_*.',
         show_add_parcel: 'Mostrar "Añadir paquete" en la tarjeta',
         add_parcel_toggle: 'Añadir paquete',
         add_parcel_carrier: 'Transportista',
@@ -1514,7 +1526,7 @@ const TRANSLATIONS = {
         entity_outgoing_delivered: 'Entidad enviado entregado (outgoing delivered)',
         entity_letters: 'Entidad de correo',
         letters_entity_help: 'Las imágenes escaneadas de cartas (entidades image.*) se asocian automáticamente por fecha.',
-        no_letters_support: 'El correo es compatible con PostNL y bpost.',
+        no_letters_support: 'El correo es compatible con PostNL, bpost, USPS y DAO.',
         no_outgoing_support: 'Los paquetes enviados no son compatibles con este transportista.',
         adv_appearance: 'Avanzado: sobrescribir apariencia',
         label_icon: 'Icono (mdi:...)',
@@ -1554,6 +1566,8 @@ const TRANSLATIONS = {
         remove_parcel: 'Quitar',
         remove_from_ha: 'Quitar de Home Assistant',
         remove_from_card: 'Solo de la tarjeta',
+        hidden_parcels: 'Paquetes ocultos ({count})',
+        restore_parcel: 'Mostrar de nuevo',
         show_remove_button: 'Mostrar botón para quitar en cada paquete',
         from_time: 'desde las {time}',
         expected_between_days: 'Previsto entre el {from} y el {to}',
@@ -1692,7 +1706,6 @@ const TRANSLATIONS = {
         austrian_post_account_help: 'Itävallan postilla ei ole tiliä tai postinumeroa — jätä tämä kenttä tyhjäksi; anturit nimetään sensor.oesterreichische_post_*.',
         helthjem_account_help: 'Helthjemillä ei ole tiliä tai postinumeroa — jätä tämä kenttä tyhjäksi; anturit nimetään sensor.helthjem_*.',
         dynalogic_account_help: 'Dynalogicilla ei ole tiliä tai postinumeroa — jätä tämä kenttä tyhjäksi; anturit nimetään sensor.dynalogic_*.',
-        budbee_account_help: 'Budbeella ei ole tiliä tai postinumeroa — jätä tämä kenttä tyhjäksi; anturit nimetään sensor.budbee_*.',
         nova_post_account_help: 'Nova Postilla ei ole tiliä tai postinumeroa — jätä tämä kenttä tyhjäksi; anturit nimetään sensor.nova_post_*.',
         delhivery_account_help: 'Delhiverylla ei ole tiliä tai postinumeroa — jätä tämä kenttä tyhjäksi; anturit nimetään sensor.delhivery_*.',
         sunyou_account_help: 'SunYoulla ei ole tiliä tai postinumeroa — jätä tämä kenttä tyhjäksi; anturit nimetään sensor.sunyou_*.',
@@ -1704,6 +1717,7 @@ const TRANSLATIONS = {
         postal_code_account_help: '{carrier}: ei tiliä — anna postinumero, jolla määritit integraation.',
         hub_account_help: '{carrier} toimii tilin tai postinumerokohtaisten hubien kanssa — valitse löydetty tili tai anna hubin postinumero (tarvitaan "+ Lisää paketti" -toimintoon, jos hubeja on useampi).',
         country_account_help: '{carrier} käyttää yhtä merkintää maata kohden — valitse löydetty maa (esimerkiksi croatia); anturit ovat nimeltään sensor.{slug}_<maa>_*.',
+        codes_hub_account_help: '{carrier} toimii tilillä tai seurantakoodeilla — valitse löydetty tili tai kirjoita tracking_codes paketeille, jotka lisäät koodilla; anturit ovat nimeltään sensor.{slug}_<tili>_*.',
         show_add_parcel: 'Näytä "Lisää paketti" kortissa',
         add_parcel_toggle: 'Lisää paketti',
         add_parcel_carrier: 'Kuljetusyhtiö',
@@ -1720,7 +1734,7 @@ const TRANSLATIONS = {
         entity_outgoing_delivered: 'Toimitettu lähetetty -entiteetti (lähtevä toimitettu)',
         entity_letters: 'Kirjeet-entiteetti',
         letters_entity_help: 'Kirjeiden skannauskuvat (image.*-entiteetit) yhdistetään automaattisesti päivämäärän mukaan.',
-        no_letters_support: 'Kirjeet tuetaan PostNL:lle ja bpostille.',
+        no_letters_support: 'Kirjeet tuetaan PostNL:lle, bpostille, USPS:lle ja DAO:lle.',
         no_outgoing_support: 'Lähetettyjä paketteja ei tueta tällä kuljetusyhtiöllä.',
         adv_appearance: 'Lisäasetukset: ulkoasun ohittaminen',
         label_icon: 'Kuvake (mdi:...)',
@@ -1760,6 +1774,8 @@ const TRANSLATIONS = {
         remove_parcel: 'Poista',
         remove_from_ha: 'Poista Home Assistantista',
         remove_from_card: 'Vain kortilta',
+        hidden_parcels: 'Piilotetut paketit ({count})',
+        restore_parcel: 'Näytä uudelleen',
         show_remove_button: 'Näytä poistopainike jokaisessa paketissa',
         from_time: 'klo {time} alkaen',
         expected_between_days: 'Odotetaan {from}–{to}',
@@ -1898,7 +1914,6 @@ const TRANSLATIONS = {
         austrian_post_account_help: 'La Poste autrichienne n\'a pas de compte ni de code postal — laissez ce champ vide ; les capteurs sont nommés sensor.oesterreichische_post_*.',
         helthjem_account_help: 'Helthjem n\'a pas de compte ni de code postal — laissez ce champ vide ; les capteurs sont nommés sensor.helthjem_*.',
         dynalogic_account_help: 'Dynalogic n\'a pas de compte ni de code postal — laissez ce champ vide ; les capteurs sont nommés sensor.dynalogic_*.',
-        budbee_account_help: 'Budbee n\'a pas de compte ni de code postal — laissez ce champ vide ; les capteurs sont nommés sensor.budbee_*.',
         nova_post_account_help: 'Nova Post n\'a pas de compte ni de code postal — laissez ce champ vide ; les capteurs sont nommés sensor.nova_post_*.',
         delhivery_account_help: 'Delhivery n\'a pas de compte ni de code postal — laissez ce champ vide ; les capteurs sont nommés sensor.delhivery_*.',
         sunyou_account_help: 'SunYou n\'a pas de compte ni de code postal — laissez ce champ vide ; les capteurs sont nommés sensor.sunyou_*.',
@@ -1910,6 +1925,7 @@ const TRANSLATIONS = {
         postal_code_account_help: '{carrier} n\'a pas de compte — saisissez le code postal utilisé lors de la configuration de l\'intégration.',
         hub_account_help: '{carrier} fonctionne avec un compte ou avec des hubs par code postal — choisissez le compte détecté ou, pour un hub, saisissez son code postal (nécessaire pour « + Ajouter un colis » si vous avez plusieurs hubs).',
         country_account_help: '{carrier} a une entrée par pays — choisissez le pays détecté (par exemple croatia) ; les capteurs s\'appellent sensor.{slug}_<pays>_*.',
+        codes_hub_account_help: '{carrier} fonctionne avec un compte ou avec des numéros de suivi — choisissez le compte détecté, ou saisissez tracking_codes pour les colis que vous ajoutez par numéro ; les capteurs s\'appellent sensor.{slug}_<compte>_*.',
         show_add_parcel: 'Afficher "Ajouter un colis" sur la carte',
         add_parcel_toggle: 'Ajouter un colis',
         add_parcel_carrier: 'Transporteur',
@@ -1926,7 +1942,7 @@ const TRANSLATIONS = {
         entity_outgoing_delivered: 'Entité envoyé livré (outgoing delivered)',
         entity_letters: 'Entité courrier',
         letters_entity_help: 'Les images numérisées des lettres (entités image.*) sont associées automatiquement par date.',
-        no_letters_support: 'Le courrier est pris en charge pour PostNL et bpost.',
+        no_letters_support: 'Le courrier est pris en charge pour PostNL, bpost, USPS et DAO.',
         no_outgoing_support: 'Les colis envoyés ne sont pas pris en charge pour ce transporteur.',
         adv_appearance: 'Avancé : remplacer l\'apparence',
         label_icon: 'Icône (mdi:...)',
@@ -1966,6 +1982,8 @@ const TRANSLATIONS = {
         remove_parcel: 'Retirer',
         remove_from_ha: 'Retirer de Home Assistant',
         remove_from_card: 'Seulement de la carte',
+        hidden_parcels: 'Colis masqués ({count})',
+        restore_parcel: 'Afficher à nouveau',
         show_remove_button: 'Afficher un bouton de retrait par colis',
         from_time: 'à partir de {time}',
         expected_between_days: 'Prévu entre le {from} et le {to}',
@@ -2104,7 +2122,6 @@ const TRANSLATIONS = {
         austrian_post_account_help: 'Austrian Post का कोई खाता या पिन कोड नहीं है — इस फ़ील्ड को खाली छोड़ें; सेंसर का नाम sensor.oesterreichische_post_* होता है।',
         helthjem_account_help: 'Helthjem का कोई खाता या पिन कोड नहीं है — इस फ़ील्ड को खाली छोड़ें; सेंसर का नाम sensor.helthjem_* होता है।',
         dynalogic_account_help: 'Dynalogic का कोई खाता या पिन कोड नहीं है — इस फ़ील्ड को खाली छोड़ें; सेंसर का नाम sensor.dynalogic_* होता है।',
-        budbee_account_help: 'Budbee का कोई खाता या पिन कोड नहीं है — इस फ़ील्ड को खाली छोड़ें; सेंसर का नाम sensor.budbee_* होता है।',
         nova_post_account_help: 'Nova Post का कोई खाता या पिन कोड नहीं है — इस फ़ील्ड को खाली छोड़ें; सेंसर का नाम sensor.nova_post_* होता है।',
         delhivery_account_help: 'Delhivery का कोई खाता या पिन कोड नहीं है — इस फ़ील्ड को खाली छोड़ें; सेंसर का नाम sensor.delhivery_* होता है।',
         sunyou_account_help: 'SunYou का कोई खाता या पिन कोड नहीं है — इस फ़ील्ड को खाली छोड़ें; सेंसर का नाम sensor.sunyou_* होता है।',
@@ -2116,6 +2133,7 @@ const TRANSLATIONS = {
         postal_code_account_help: '{carrier} का कोई खाता नहीं है — वह पिन कोड दर्ज करें जिससे आपने इंटीग्रेशन सेट किया था।',
         hub_account_help: '{carrier} खाते या पिन कोड हब के साथ काम करता है — मिला हुआ खाता चुनें, या हब के लिए उसका पिन कोड दर्ज करें (एक से अधिक हब होने पर "+ पार्सल जोड़ें" के लिए ज़रूरी)।',
         country_account_help: '{carrier} में हर देश के लिए एक प्रविष्टि होती है — मिला हुआ देश चुनें (जैसे croatia); सेंसर के नाम sensor.{slug}_<देश>_* हैं।',
+        codes_hub_account_help: '{carrier} खाते या ट्रैकिंग कोड दोनों से काम करता है — मिला हुआ खाता चुनें, या कोड से जोड़े गए पार्सलों के लिए tracking_codes लिखें; सेंसर के नाम sensor.{slug}_<खाता>_* हैं।',
         show_add_parcel: 'कार्ड पर "पार्सल जोड़ें" दिखाएँ',
         add_parcel_toggle: 'पार्सल जोड़ें',
         add_parcel_carrier: 'कैरियर',
@@ -2132,7 +2150,7 @@ const TRANSLATIONS = {
         entity_outgoing_delivered: 'डिलीवर किया गया भेजा गया इकाई (जाने वाला डिलीवर)',
         entity_letters: 'पत्र इकाई',
         letters_entity_help: 'पत्र स्कैन छवियाँ (image.* इकाइयाँ) स्वचालित रूप से तारीख के अनुसार मिलान की जाती हैं।',
-        no_letters_support: 'पत्र PostNL और bpost के लिए समर्थित हैं।',
+        no_letters_support: 'पत्र PostNL, bpost, USPS और DAO के लिए समर्थित हैं।',
         no_outgoing_support: 'इस कैरियर के लिए भेजे गए पार्सल समर्थित नहीं हैं।',
         adv_appearance: 'उन्नत: रूप को ओवरराइड करें',
         label_icon: 'आइकन (mdi:...)',
@@ -2172,6 +2190,8 @@ const TRANSLATIONS = {
         remove_parcel: 'हटाएँ',
         remove_from_ha: 'Home Assistant से हटाएँ',
         remove_from_card: 'सिर्फ़ कार्ड से',
+        hidden_parcels: 'छिपे हुए पार्सल ({count})',
+        restore_parcel: 'फिर से दिखाएँ',
         show_remove_button: 'हर पार्सल पर हटाने का बटन दिखाएँ',
         from_time: '{time} से',
         expected_between_days: 'अपेक्षित {from} और {to} के बीच',
@@ -2310,7 +2330,6 @@ const TRANSLATIONS = {
         austrian_post_account_help: 'Az Osztrák Postának nincs fiókja vagy irányítószáma — hagyja üresen ezt a mezőt; az érzékelők neve sensor.oesterreichische_post_*.',
         helthjem_account_help: 'A Helthjem-nek nincs fiókja vagy irányítószáma — hagyja üresen ezt a mezőt; az érzékelők neve sensor.helthjem_*.',
         dynalogic_account_help: 'A Dynalogic-nak nincs fiókja vagy irányítószáma — hagyja üresen ezt a mezőt; az érzékelők neve sensor.dynalogic_*.',
-        budbee_account_help: 'A Budbee-nek nincs fiókja vagy irányítószáma — hagyja üresen ezt a mezőt; az érzékelők neve sensor.budbee_*.',
         nova_post_account_help: 'A Nova Post-nak nincs fiókja vagy irányítószáma — hagyja üresen ezt a mezőt; az érzékelők neve sensor.nova_post_*.',
         delhivery_account_help: 'A Delhivery-nek nincs fiókja vagy irányítószáma — hagyja üresen ezt a mezőt; az érzékelők neve sensor.delhivery_*.',
         sunyou_account_help: 'A SunYou-nak nincs fiókja vagy irányítószáma — hagyja üresen ezt a mezőt; az érzékelők neve sensor.sunyou_*.',
@@ -2322,6 +2341,7 @@ const TRANSLATIONS = {
         postal_code_account_help: 'A(z) {carrier} szolgáltatónál nincs fiók — add meg az irányítószámot, amellyel az integrációt beállítottad.',
         hub_account_help: 'A(z) {carrier} fiókkal vagy irányítószám szerinti hubokkal működik — válaszd ki a talált fiókot, vagy hubnál add meg az irányítószámát (több hub esetén ez kell a „+ Csomag hozzáadása” funkcióhoz).',
         country_account_help: 'A(z) {carrier} országonként egy bejegyzést használ — válaszd a talált országot (például croatia); az érzékelők neve sensor.{slug}_<ország>_*.',
+        codes_hub_account_help: 'A(z) {carrier} fiókkal vagy nyomkövetési kódokkal működik — válaszd a talált fiókot, vagy írd be a tracking_codes értéket a kóddal hozzáadott csomagokhoz; az érzékelők neve sensor.{slug}_<fiók>_*.',
         show_add_parcel: '"Csomag hozzáadása" megjelenítése a kártyán',
         add_parcel_toggle: 'Csomag hozzáadása',
         add_parcel_carrier: 'Szolgáltató',
@@ -2338,7 +2358,7 @@ const TRANSLATIONS = {
         entity_outgoing_delivered: 'Kézbesített küldött entitás (kimenő kézbesített)',
         entity_letters: 'Levelek entitás',
         letters_entity_help: 'A levélszkennelt képek (image.* entitások) automatikusan párosítva vannak dátum szerint.',
-        no_letters_support: 'A levelek a PostNL és a bpost esetén támogatottak.',
+        no_letters_support: 'A levelek a PostNL, a bpost, az USPS és a DAO esetén támogatottak.',
         no_outgoing_support: 'A küldött csomagok ennél a szolgáltatónál nem támogatottak.',
         adv_appearance: 'Speciális: megjelenés felülbírálása',
         label_icon: 'Ikon (mdi:...)',
@@ -2378,6 +2398,8 @@ const TRANSLATIONS = {
         remove_parcel: 'Eltávolítás',
         remove_from_ha: 'Eltávolítás a Home Assistantból',
         remove_from_card: 'Csak a kártyáról',
+        hidden_parcels: 'Elrejtett csomagok ({count})',
+        restore_parcel: 'Újra megjelenítés',
         show_remove_button: 'Eltávolítás gomb megjelenítése csomagonként',
         from_time: '{time} órától',
         expected_between_days: 'Várható {from} és {to} között',
@@ -2516,7 +2538,6 @@ const TRANSLATIONS = {
         austrian_post_account_help: 'La Posta Austriaca non ha account o CAP — lascia questo campo vuoto; i sensori si chiamano sensor.oesterreichische_post_*.',
         helthjem_account_help: 'Helthjem non ha account o CAP — lascia questo campo vuoto; i sensori si chiamano sensor.helthjem_*.',
         dynalogic_account_help: 'Dynalogic non ha account o CAP — lascia questo campo vuoto; i sensori si chiamano sensor.dynalogic_*.',
-        budbee_account_help: 'Budbee non ha account o CAP — lascia questo campo vuoto; i sensori si chiamano sensor.budbee_*.',
         nova_post_account_help: 'Nova Post non ha account o CAP — lascia questo campo vuoto; i sensori si chiamano sensor.nova_post_*.',
         delhivery_account_help: 'Delhivery non ha account o CAP — lascia questo campo vuoto; i sensori si chiamano sensor.delhivery_*.',
         sunyou_account_help: 'SunYou non ha account o CAP — lascia questo campo vuoto; i sensori si chiamano sensor.sunyou_*.',
@@ -2528,6 +2549,7 @@ const TRANSLATIONS = {
         postal_code_account_help: '{carrier} non ha account — inserisci il codice postale con cui hai configurato l\'integrazione.',
         hub_account_help: '{carrier} funziona con un account o con hub per codice postale — scegli l\'account rilevato oppure, per un hub, inserisci il suo codice postale (necessario per «+ Aggiungi pacco» se hai più di un hub).',
         country_account_help: '{carrier} ha una voce per paese — scegli il paese rilevato (ad esempio croatia); i sensori si chiamano sensor.{slug}_<paese>_*.',
+        codes_hub_account_help: '{carrier} funziona con un account o con codici di tracciamento — scegli l\'account rilevato, oppure inserisci tracking_codes per i pacchi che aggiungi con un codice; i sensori si chiamano sensor.{slug}_<account>_*.',
         show_add_parcel: 'Mostra "Aggiungi pacco" sulla scheda',
         add_parcel_toggle: 'Aggiungi pacco',
         add_parcel_carrier: 'Corriere',
@@ -2544,7 +2566,7 @@ const TRANSLATIONS = {
         entity_outgoing_delivered: 'Entità inviato consegnato (outgoing delivered)',
         entity_letters: 'Entità posta',
         letters_entity_help: 'Le immagini scansionate delle lettere (entità image.*) vengono abbinate automaticamente per data.',
-        no_letters_support: 'La posta è supportata per PostNL e bpost.',
+        no_letters_support: 'La posta è supportata per PostNL, bpost, USPS e DAO.',
         no_outgoing_support: 'I pacchi inviati non sono supportati per questo corriere.',
         adv_appearance: 'Avanzate: sovrascrivi l\'aspetto',
         label_icon: 'Icona (mdi:...)',
@@ -2584,6 +2606,8 @@ const TRANSLATIONS = {
         remove_parcel: 'Rimuovi',
         remove_from_ha: 'Rimuovi da Home Assistant',
         remove_from_card: 'Solo dalla scheda',
+        hidden_parcels: 'Pacchi nascosti ({count})',
+        restore_parcel: 'Mostra di nuovo',
         show_remove_button: 'Mostra il pulsante di rimozione per ogni pacco',
         from_time: 'dalle {time}',
         expected_between_days: 'Previsto tra il {from} e il {to}',
@@ -2722,7 +2746,6 @@ const TRANSLATIONS = {
         austrian_post_account_help: 'Østerrikes postvesen har ingen konto eller postnummer — la dette feltet stå tomt; sensorene heter sensor.oesterreichische_post_*.',
         helthjem_account_help: 'Helthjem har ingen konto eller postnummer — la dette feltet stå tomt; sensorene heter sensor.helthjem_*.',
         dynalogic_account_help: 'Dynalogic har ingen konto eller postnummer — la dette feltet stå tomt; sensorene heter sensor.dynalogic_*.',
-        budbee_account_help: 'Budbee har ingen konto eller postnummer — la dette feltet stå tomt; sensorene heter sensor.budbee_*.',
         nova_post_account_help: 'Nova Post har ingen konto eller postnummer — la dette feltet stå tomt; sensorene heter sensor.nova_post_*.',
         delhivery_account_help: 'Delhivery har ingen konto eller postnummer — la dette feltet stå tomt; sensorene heter sensor.delhivery_*.',
         sunyou_account_help: 'SunYou har ingen konto eller postnummer — la dette feltet stå tomt; sensorene heter sensor.sunyou_*.',
@@ -2734,6 +2757,7 @@ const TRANSLATIONS = {
         postal_code_account_help: '{carrier} har ingen konto — skriv inn postnummeret du satte opp integrasjonen med.',
         hub_account_help: '{carrier} fungerer med en konto eller med postnummer-huber — velg kontoen som ble funnet, eller skriv inn hubens postnummer (trengs for "+ Legg til pakke" når du har mer enn én hub).',
         country_account_help: '{carrier} har én oppføring per land — velg landet som ble funnet (for eksempel croatia); sensorene heter sensor.{slug}_<land>_*.',
+        codes_hub_account_help: '{carrier} fungerer med en konto eller med sporingskoder — velg kontoen som ble funnet, eller skriv tracking_codes for pakkene du legger til med kode; sensorene heter sensor.{slug}_<konto>_*.',
         show_add_parcel: 'Vis "Legg til pakke" på kortet',
         add_parcel_toggle: 'Legg til pakke',
         add_parcel_carrier: 'Transportør',
@@ -2750,7 +2774,7 @@ const TRANSLATIONS = {
         entity_outgoing_delivered: 'Entitet Levert sendt (utgående levert)',
         entity_letters: 'Entitet Brev',
         letters_entity_help: 'Skannede brevbilder (image.*-entiteter) matches automatisk etter dato.',
-        no_letters_support: 'Brev støttes for PostNL og bpost.',
+        no_letters_support: 'Brev støttes for PostNL, bpost, USPS og DAO.',
         no_outgoing_support: 'Sendte pakker støttes ikke for denne transportøren.',
         adv_appearance: 'Avansert: overstyr utseende',
         label_icon: 'Ikon (mdi:...)',
@@ -2790,6 +2814,8 @@ const TRANSLATIONS = {
         remove_parcel: 'Fjern',
         remove_from_ha: 'Fjern fra Home Assistant',
         remove_from_card: 'Bare fra kortet',
+        hidden_parcels: 'Skjulte pakker ({count})',
+        restore_parcel: 'Vis igjen',
         show_remove_button: 'Vis fjern-knapp for hver pakke',
         from_time: 'fra {time}',
         expected_between_days: 'Forventet mellom {from} og {to}',
@@ -2928,7 +2954,6 @@ const TRANSLATIONS = {
         austrian_post_account_help: 'Poczta Austriacka nie ma konta ani kodu pocztowego — pozostaw to pole puste; czujniki nazywają się sensor.oesterreichische_post_*.',
         helthjem_account_help: 'Helthjem nie ma konta ani kodu pocztowego — pozostaw to pole puste; czujniki nazywają się sensor.helthjem_*.',
         dynalogic_account_help: 'Dynalogic nie ma konta ani kodu pocztowego — pozostaw to pole puste; czujniki nazywają się sensor.dynalogic_*.',
-        budbee_account_help: 'Budbee nie ma konta ani kodu pocztowego — pozostaw to pole puste; czujniki nazywają się sensor.budbee_*.',
         nova_post_account_help: 'Nova Post nie ma konta ani kodu pocztowego — pozostaw to pole puste; czujniki nazywają się sensor.nova_post_*.',
         delhivery_account_help: 'Delhivery nie ma konta ani kodu pocztowego — pozostaw to pole puste; czujniki nazywają się sensor.delhivery_*.',
         sunyou_account_help: 'SunYou nie ma konta ani kodu pocztowego — pozostaw to pole puste; czujniki nazywają się sensor.sunyou_*.',
@@ -2940,6 +2965,7 @@ const TRANSLATIONS = {
         postal_code_account_help: '{carrier} nie ma konta — wpisz kod pocztowy, z którym skonfigurowano integrację.',
         hub_account_help: '{carrier} działa z kontem lub z hubami według kodu pocztowego — wybierz wykryte konto albo dla huba wpisz jego kod pocztowy (potrzebny do „+ Dodaj paczkę”, gdy masz więcej niż jeden hub).',
         country_account_help: '{carrier} ma jeden wpis na kraj — wybierz wykryty kraj (na przykład croatia); czujniki nazywają się sensor.{slug}_<kraj>_*.',
+        codes_hub_account_help: '{carrier} działa z kontem lub z numerami przesyłek — wybierz wykryte konto albo wpisz tracking_codes dla paczek dodawanych po numerze; czujniki nazywają się sensor.{slug}_<konto>_*.',
         show_add_parcel: 'Pokaż "Dodaj paczkę" na karcie',
         add_parcel_toggle: 'Dodaj paczkę',
         add_parcel_carrier: 'Przewoźnik',
@@ -2956,7 +2982,7 @@ const TRANSLATIONS = {
         entity_outgoing_delivered: 'Encja wysłane dostarczone (outgoing delivered)',
         entity_letters: 'Encja poczty / listów',
         letters_entity_help: 'Zeskanowane obrazy listów (encje image.*) są dopasowywane automatycznie według daty.',
-        no_letters_support: 'Listy są obsługiwane dla PostNL i bpost.',
+        no_letters_support: 'Listy są obsługiwane dla PostNL, bpost, USPS i DAO.',
         no_outgoing_support: 'Wysłane paczki nie są obsługiwane dla tego przewoźnika.',
         adv_appearance: 'Zaawansowane: nadpisanie wyglądu',
         label_icon: 'Ikona (mdi:...)',
@@ -2996,6 +3022,8 @@ const TRANSLATIONS = {
         remove_parcel: 'Usuń',
         remove_from_ha: 'Usuń z Home Assistanta',
         remove_from_card: 'Tylko z karty',
+        hidden_parcels: 'Ukryte paczki ({count})',
+        restore_parcel: 'Pokaż ponownie',
         show_remove_button: 'Pokaż przycisk usuwania przy każdej przesyłce',
         from_time: 'od {time}',
         expected_between_days: 'Spodziewana między {from} a {to}',
@@ -3134,7 +3162,6 @@ const TRANSLATIONS = {
         austrian_post_account_help: 'Os Correios Austríacos não têm conta nem código postal — deixe este campo vazio; os sensores chamam-se sensor.oesterreichische_post_*.',
         helthjem_account_help: 'A Helthjem não tem conta nem código postal — deixe este campo vazio; os sensores chamam-se sensor.helthjem_*.',
         dynalogic_account_help: 'A Dynalogic não tem conta nem código postal — deixe este campo vazio; os sensores chamam-se sensor.dynalogic_*.',
-        budbee_account_help: 'A Budbee não tem conta nem código postal — deixe este campo vazio; os sensores chamam-se sensor.budbee_*.',
         nova_post_account_help: 'A Nova Post não tem conta nem código postal — deixe este campo vazio; os sensores chamam-se sensor.nova_post_*.',
         delhivery_account_help: 'A Delhivery não tem conta nem código postal — deixe este campo vazio; os sensores chamam-se sensor.delhivery_*.',
         sunyou_account_help: 'A SunYou não tem conta nem código postal — deixe este campo vazio; os sensores chamam-se sensor.sunyou_*.',
@@ -3146,6 +3173,7 @@ const TRANSLATIONS = {
         postal_code_account_help: '{carrier} não tem conta — introduza o código postal com que configurou a integração.',
         hub_account_help: '{carrier} funciona com uma conta ou com hubs por código postal — escolha a conta detetada ou, para um hub, introduza o código postal (necessário para «+ Adicionar encomenda» se tiver mais de um hub).',
         country_account_help: '{carrier} tem uma entrada por país — escolha o país detetado (por exemplo croatia); os sensores chamam-se sensor.{slug}_<país>_*.',
+        codes_hub_account_help: '{carrier} funciona com uma conta ou com códigos de rastreio — escolha a conta detetada, ou escreva tracking_codes para as encomendas que adiciona por código; os sensores chamam-se sensor.{slug}_<conta>_*.',
         show_add_parcel: 'Mostrar "Adicionar encomenda" no cartão',
         add_parcel_toggle: 'Adicionar encomenda',
         add_parcel_carrier: 'Transportadora',
@@ -3162,7 +3190,7 @@ const TRANSLATIONS = {
         entity_outgoing_delivered: 'Entidade enviado entregue (outgoing delivered)',
         entity_letters: 'Entidade de correio',
         letters_entity_help: 'As imagens digitalizadas das cartas (entidades image.*) são associadas automaticamente por data.',
-        no_letters_support: 'O correio é suportado para PostNL e bpost.',
+        no_letters_support: 'O correio é suportado para PostNL, bpost, USPS e DAO.',
         no_outgoing_support: 'Encomendas enviadas não são suportadas para esta transportadora.',
         adv_appearance: 'Avançado: substituir aparência',
         label_icon: 'Ícone (mdi:...)',
@@ -3202,6 +3230,8 @@ const TRANSLATIONS = {
         remove_parcel: 'Remover',
         remove_from_ha: 'Remover do Home Assistant',
         remove_from_card: 'Só do cartão',
+        hidden_parcels: 'Encomendas ocultas ({count})',
+        restore_parcel: 'Mostrar novamente',
         show_remove_button: 'Mostrar botão de remover em cada encomenda',
         from_time: 'a partir das {time}',
         expected_between_days: 'Previsto entre {from} e {to}',
@@ -3340,7 +3370,6 @@ const TRANSLATIONS = {
         austrian_post_account_help: 'Poșta Austriacă nu are cont sau cod poștal — lăsați acest câmp gol; senzorii se numesc sensor.oesterreichische_post_*.',
         helthjem_account_help: 'Helthjem nu are cont sau cod poștal — lăsați acest câmp gol; senzorii se numesc sensor.helthjem_*.',
         dynalogic_account_help: 'Dynalogic nu are cont sau cod poștal — lăsați acest câmp gol; senzorii se numesc sensor.dynalogic_*.',
-        budbee_account_help: 'Budbee nu are cont sau cod poștal — lăsați acest câmp gol; senzorii se numesc sensor.budbee_*.',
         nova_post_account_help: 'Nova Post nu are cont sau cod poștal — lăsați acest câmp gol; senzorii se numesc sensor.nova_post_*.',
         delhivery_account_help: 'Delhivery nu are cont sau cod poștal — lăsați acest câmp gol; senzorii se numesc sensor.delhivery_*.',
         sunyou_account_help: 'SunYou nu are cont sau cod poștal — lăsați acest câmp gol; senzorii se numesc sensor.sunyou_*.',
@@ -3352,6 +3381,7 @@ const TRANSLATIONS = {
         postal_code_account_help: '{carrier} nu are cont — introdu codul poștal cu care ai configurat integrarea.',
         hub_account_help: '{carrier} funcționează cu un cont sau cu huburi pe cod poștal — alege contul detectat sau, pentru un hub, introdu codul său poștal (necesar pentru „+ Adaugă colet” când ai mai multe huburi).',
         country_account_help: '{carrier} are câte o intrare pentru fiecare țară — alege țara detectată (de exemplu croatia); senzorii se numesc sensor.{slug}_<țară>_*.',
+        codes_hub_account_help: '{carrier} funcționează cu un cont sau cu coduri de urmărire — alege contul detectat sau scrie tracking_codes pentru coletele adăugate după cod; senzorii se numesc sensor.{slug}_<cont>_*.',
         show_add_parcel: 'Afișează "Adaugă colet" pe card',
         add_parcel_toggle: 'Adaugă colet',
         add_parcel_carrier: 'Curier',
@@ -3368,7 +3398,7 @@ const TRANSLATIONS = {
         entity_outgoing_delivered: 'Entitate Trimis livrat (expediate livrate)',
         entity_letters: 'Entitate Scrisori',
         letters_entity_help: 'Imaginile scanate ale scrisorilor (entități image.*) sunt asociate automat după dată.',
-        no_letters_support: 'Corespondența este acceptată pentru PostNL și bpost.',
+        no_letters_support: 'Corespondența este acceptată pentru PostNL, bpost, USPS și DAO.',
         no_outgoing_support: 'Coletele trimise nu sunt acceptate pentru acest curier.',
         adv_appearance: 'Avansat: suprascriere aspect',
         label_icon: 'Pictogramă (mdi:...)',
@@ -3408,6 +3438,8 @@ const TRANSLATIONS = {
         remove_parcel: 'Elimină',
         remove_from_ha: 'Elimină din Home Assistant',
         remove_from_card: 'Doar de pe card',
+        hidden_parcels: 'Colete ascunse ({count})',
+        restore_parcel: 'Afișează din nou',
         show_remove_button: 'Afișează butonul de eliminare pentru fiecare colet',
         from_time: 'de la {time}',
         expected_between_days: 'Estimat între {from} și {to}',
@@ -3546,7 +3578,6 @@ const TRANSLATIONS = {
         austrian_post_account_help: 'Rakúska pošta nemá účet ani PSČ — ponechajte toto pole prázdne; senzory sa volajú sensor.oesterreichische_post_*.',
         helthjem_account_help: 'Helthjem nemá účet ani PSČ — ponechajte toto pole prázdne; senzory sa volajú sensor.helthjem_*.',
         dynalogic_account_help: 'Dynalogic nemá účet ani PSČ — ponechajte toto pole prázdne; senzory sa volajú sensor.dynalogic_*.',
-        budbee_account_help: 'Budbee nemá účet ani PSČ — ponechajte toto pole prázdne; senzory sa volajú sensor.budbee_*.',
         nova_post_account_help: 'Nova Post nemá účet ani PSČ — ponechajte toto pole prázdne; senzory sa volajú sensor.nova_post_*.',
         delhivery_account_help: 'Delhivery nemá účet ani PSČ — ponechajte toto pole prázdne; senzory sa volajú sensor.delhivery_*.',
         sunyou_account_help: 'SunYou nemá účet ani PSČ — ponechajte toto pole prázdne; senzory sa volajú sensor.sunyou_*.',
@@ -3558,6 +3589,7 @@ const TRANSLATIONS = {
         postal_code_account_help: '{carrier} nemá účet — zadajte PSČ, s ktorým ste integráciu nastavili.',
         hub_account_help: '{carrier} funguje s účtom alebo s hubmi podľa PSČ — vyberte nájdený účet, alebo pri hube zadajte jeho PSČ (potrebné pre „+ Pridať zásielku“, ak máte viac hubov).',
         country_account_help: '{carrier} má jednu položku pre každú krajinu — vyberte nájdenú krajinu (napríklad croatia); senzory sa volajú sensor.{slug}_<krajina>_*.',
+        codes_hub_account_help: '{carrier} funguje s účtom alebo so sledovacími číslami — vyberte nájdený účet, alebo zadajte tracking_codes pre zásielky, ktoré pridávate podľa čísla; senzory sa volajú sensor.{slug}_<účet>_*.',
         show_add_parcel: 'Zobraziť "Pridať zásielku" na karte',
         add_parcel_toggle: 'Pridať zásielku',
         add_parcel_carrier: 'Dopravca',
@@ -3574,7 +3606,7 @@ const TRANSLATIONS = {
         entity_outgoing_delivered: 'Entita Doručené odoslané (odchádzajúce doručené)',
         entity_letters: 'Entita Listy',
         letters_entity_help: 'Obrázky skenov listov (entity image.*) sú automaticky párované podľa dátumu.',
-        no_letters_support: 'Listy sú podporované pre PostNL a bpost.',
+        no_letters_support: 'Listy sú podporované pre PostNL, bpost, USPS a DAO.',
         no_outgoing_support: 'Odoslané zásielky nie sú pre tohto dopravcu podporované.',
         adv_appearance: 'Pokročilé: prepísanie vzhľadu',
         label_icon: 'Ikona (mdi:...)',
@@ -3614,6 +3646,8 @@ const TRANSLATIONS = {
         remove_parcel: 'Odstrániť',
         remove_from_ha: 'Odstrániť z Home Assistantu',
         remove_from_card: 'Len z karty',
+        hidden_parcels: 'Skryté zásielky ({count})',
+        restore_parcel: 'Znova zobraziť',
         show_remove_button: 'Zobraziť pri každej zásielke tlačidlo na odstránenie',
         from_time: 'od {time}',
         expected_between_days: 'Očakávané medzi {from} a {to}',
@@ -3752,7 +3786,6 @@ const TRANSLATIONS = {
         austrian_post_account_help: 'Österrikiska posten har inget konto eller postnummer — lämna detta fält tomt; sensorerna heter sensor.oesterreichische_post_*.',
         helthjem_account_help: 'Helthjem har inget konto eller postnummer — lämna detta fält tomt; sensorerna heter sensor.helthjem_*.',
         dynalogic_account_help: 'Dynalogic har inget konto eller postnummer — lämna detta fält tomt; sensorerna heter sensor.dynalogic_*.',
-        budbee_account_help: 'Budbee har inget konto eller postnummer — lämna detta fält tomt; sensorerna heter sensor.budbee_*.',
         nova_post_account_help: 'Nova Post har inget konto eller postnummer — lämna detta fält tomt; sensorerna heter sensor.nova_post_*.',
         delhivery_account_help: 'Delhivery har inget konto eller postnummer — lämna detta fält tomt; sensorerna heter sensor.delhivery_*.',
         sunyou_account_help: 'SunYou har inget konto eller postnummer — lämna detta fält tomt; sensorerna heter sensor.sunyou_*.',
@@ -3764,6 +3797,7 @@ const TRANSLATIONS = {
         postal_code_account_help: '{carrier} har inget konto — ange postnumret du konfigurerade integrationen med.',
         hub_account_help: '{carrier} fungerar med ett konto eller med postnummer-hubbar — välj det hittade kontot, eller ange hubbens postnummer (behövs för "+ Lägg till paket" när du har mer än en hubb).',
         country_account_help: '{carrier} har en post per land — välj det hittade landet (till exempel croatia); sensorerna heter sensor.{slug}_<land>_*.',
+        codes_hub_account_help: '{carrier} fungerar med ett konto eller med spårningskoder — välj det hittade kontot, eller skriv tracking_codes för paketen du lägger till med kod; sensorerna heter sensor.{slug}_<konto>_*.',
         show_add_parcel: 'Visa "Lägg till paket" på kortet',
         add_parcel_toggle: 'Lägg till paket',
         add_parcel_carrier: 'Transportör',
@@ -3780,7 +3814,7 @@ const TRANSLATIONS = {
         entity_outgoing_delivered: 'Entitet Levererat skickat (utgående levererat)',
         entity_letters: 'Entitet Brev',
         letters_entity_help: 'Skannade brevbilder (image.*-entiteter) matchas automatiskt efter datum.',
-        no_letters_support: 'Brev stöds för PostNL och bpost.',
+        no_letters_support: 'Brev stöds för PostNL, bpost, USPS och DAO.',
         no_outgoing_support: 'Skickade paket stöds inte för denna transportör.',
         adv_appearance: 'Avancerat: åsidosätt utseende',
         label_icon: 'Ikon (mdi:...)',
@@ -3820,6 +3854,8 @@ const TRANSLATIONS = {
         remove_parcel: 'Ta bort',
         remove_from_ha: 'Ta bort från Home Assistant',
         remove_from_card: 'Bara från kortet',
+        hidden_parcels: 'Dolda paket ({count})',
+        restore_parcel: 'Visa igen',
         show_remove_button: 'Visa ta bort-knapp för varje paket',
         from_time: 'från {time}',
         expected_between_days: 'Väntas mellan {from} och {to}',
@@ -3958,7 +3994,6 @@ const TRANSLATIONS = {
         austrian_post_account_help: 'Австрійська пошта не має облікового запису чи поштового індексу — залиште це поле порожнім; сенсори називаються sensor.oesterreichische_post_*.',
         helthjem_account_help: 'Helthjem не має облікового запису чи поштового індексу — залиште це поле порожнім; сенсори називаються sensor.helthjem_*.',
         dynalogic_account_help: 'Dynalogic не має облікового запису чи поштового індексу — залиште це поле порожнім; сенсори називаються sensor.dynalogic_*.',
-        budbee_account_help: 'Budbee не має облікового запису чи поштового індексу — залиште це поле порожнім; сенсори називаються sensor.budbee_*.',
         nova_post_account_help: 'Nova Post не має облікового запису чи поштового індексу — залиште це поле порожнім; сенсори називаються sensor.nova_post_*.',
         delhivery_account_help: 'Delhivery не має облікового запису чи поштового індексу — залиште це поле порожнім; сенсори називаються sensor.delhivery_*.',
         sunyou_account_help: 'SunYou не має облікового запису чи поштового індексу — залиште це поле порожнім; сенсори називаються sensor.sunyou_*.',
@@ -3970,6 +4005,7 @@ const TRANSLATIONS = {
         postal_code_account_help: '{carrier} не має облікового запису — введіть поштовий індекс, з яким налаштовано інтеграцію.',
         hub_account_help: '{carrier} працює з обліковим записом або з хабами за поштовим індексом — виберіть знайдений обліковий запис або для хаба введіть його поштовий індекс (потрібно для «+ Додати посилку», якщо хабів більше одного).',
         country_account_help: '{carrier} має один запис для кожної країни — виберіть знайдену країну (наприклад croatia); сенсори називаються sensor.{slug}_<країна>_*.',
+        codes_hub_account_help: '{carrier} працює з обліковим записом або з кодами відстеження — виберіть знайдений обліковий запис або введіть tracking_codes для посилок, які додаєте за кодом; сенсори називаються sensor.{slug}_<обліковий_запис>_*.',
         show_add_parcel: 'Показати "Додати посилку" на картці',
         add_parcel_toggle: 'Додати посилку',
         add_parcel_carrier: 'Перевізник',
@@ -3986,7 +4022,7 @@ const TRANSLATIONS = {
         entity_outgoing_delivered: 'Сутність Доставлені надіслані (вихідні доставлені)',
         entity_letters: 'Сутність Листи',
         letters_entity_help: 'Зображення сканів листів (сутності image.*) автоматично зіставляються за датою.',
-        no_letters_support: 'Листи підтримуються для PostNL і bpost.',
+        no_letters_support: 'Листи підтримуються для PostNL, bpost, USPS і DAO.',
         no_outgoing_support: 'Надіслані посилки не підтримуються для цього перевізника.',
         adv_appearance: 'Розширено: перевизначення вигляду',
         label_icon: 'Значок (mdi:...)',
@@ -4026,6 +4062,8 @@ const TRANSLATIONS = {
         remove_parcel: 'Видалити',
         remove_from_ha: 'Видалити з Home Assistant',
         remove_from_card: 'Лише з картки',
+        hidden_parcels: 'Приховані посилки ({count})',
+        restore_parcel: 'Показати знову',
         show_remove_button: 'Показувати кнопку видалення для кожної посилки',
         from_time: 'з {time}',
         expected_between_days: 'Очікується між {from} і {to}',
@@ -4156,6 +4194,8 @@ const IMG = {
     xlcourier:   `${REPO_BASE}/xlcourier`,
     overseas_express: `${REPO_BASE}/overseas_express`,
     express_one: `${REPO_BASE}/express_one`,
+    equick: `${REPO_BASE}/equick`,
+    instabox: `${REPO_BASE}/instabox`,
 };
 
 // Points at the ha-parcel-integrations org, not the individual maintainers' personal repos
@@ -4260,6 +4300,8 @@ const CARRIER_REPO_URLS = {
     xlcourier:   'https://github.com/ha-parcel-integrations/ha-xlcourier',
     overseas_express: 'https://github.com/ha-parcel-integrations/ha-overseas-express',
     express_one: 'https://github.com/ha-parcel-integrations/ha-express-one',
+    equick: 'https://github.com/ha-parcel-integrations/ha-equick',
+    instabox: 'https://github.com/ha-parcel-integrations/ha-instabox',
 };
 
 // Static steps are rendered inline from the shared scene templates below.
@@ -4478,6 +4520,8 @@ const CARRIER_ASSETS = {
     xlcourier:             { logo: `${IMG.xlcourier}/xlcourier-logo.png?raw=true`, logo_is_icon: true },
     overseas_express:      { logo: `${IMG.overseas_express}/overseas_express-logo.png?raw=true`, logo_is_icon: true },
     express_one:           { logo: `${IMG.express_one}/express_one-logo.png?raw=true`, logo_is_icon: true },
+    equick:                { logo: `${IMG.equick}/equick-logo.png?raw=true`, logo_is_icon: true },
+    instabox:              { logo: `${IMG.instabox}/instabox-logo.png?raw=true`, logo_is_icon: true },
     custom: { logo: null, van: null, banner: null }
 };
 
@@ -4517,7 +4561,7 @@ const CARRIER_PRESETS = {
                     // Since ha-dpd 2.x (2026-11-18) dpd.track_parcel adds a parcel number to the
                     // myDPD account; there is no untrack_parcel, so "Remove" only offers the card.
                     track_parcel_service: { domain: 'dpd', field: 'tracking_code', supports_postal_code: false, optional_config_entry_field: 'config_entry_id' } },
-    // Account-based like postnl/dhl/dpd above (e-mail + verification-link login, no password,
+    // Account-based (e-mail + verification-link login, no password,
     // no tracking-code entry) — so there's no track_parcel_service and no "+ Add parcel" control
     // for this carrier. Brand colour #007782 is the --primary-default CSS custom property read
     // directly from vintedgo.com's own compiled stylesheet (rgb(0,119,130); the darker
@@ -4695,7 +4739,9 @@ const CARRIER_PRESETS = {
     ctt:          { label: 'CTT',                        icon: 'mdi:package-variant-closed', color: '#e00010', schema: 'canonical',     supports_letters: false, supports_outgoing: false, sensor_slug: 'ctt',
                     track_parcel_service: { domain: 'ctt', field: 'tracking_code', supports_postal_code: false } },
     // ha-dao can also follow codes without an account (dao.track_parcel / untrack_parcel).
-    dao:          { label: 'DAO',                        icon: 'mdi:package-variant-closed', color: '#a80008', schema: 'canonical',     supports_letters: false, supports_outgoing: true, sensor_slug: 'dao',
+    // Since ha-dao 2.1.0 an account entry also has a letters sensor: DAO's "Post i din
+    // postkasse" notices (id + delivered_at, no scans).
+    dao:          { label: 'DAO',                        icon: 'mdi:package-variant-closed', color: '#a80008', schema: 'canonical',     supports_letters: true,  supports_outgoing: true, sensor_slug: 'dao',
                     track_parcel_service: { domain: 'dao', field: 'tracking_code', supports_postal_code: false } },
     dhl_global:   { label: 'DHL',                        icon: 'mdi:package-variant-closed', color: '#ffcc00', schema: 'canonical',     supports_letters: false, supports_outgoing: true, sensor_slug: 'dhl',
                     track_parcel_service: { domain: 'dhl', field: 'tracking_code', supports_postal_code: false, optional_config_entry_field: 'config_entry_id' } },
@@ -4748,7 +4794,7 @@ const CARRIER_PRESETS = {
     ups:          { label: 'UPS',                        icon: 'mdi:package-variant-closed', color: '#ffb500', schema: 'canonical',     supports_letters: false, supports_outgoing: false, sensor_slug: 'ups',
                     track_parcel_service: { domain: 'ups', field: 'tracking_code', supports_postal_code: false } },
     usps:         { label: 'USPS',                       icon: 'mdi:package-variant-closed', color: '#004b87', schema: 'canonical',     supports_letters: true, supports_outgoing: false, sensor_slug: 'usps',
-                    track_parcel_service: { domain: 'usps', field: 'tracking_code', supports_postal_code: false, optional_config_entry_field: 'entry_id' } },
+                    track_parcel_service: { domain: 'usps', field: 'tracking_code', supports_postal_code: false, optional_config_entry_field: 'config_entry_id' } },
     // Colis Privé's track_parcel takes a country next to the postal code once there is more than
     // one hub; the card has only the one `user` field, so it doesn't pick a hub for it.
     acs_courier:  { label: 'ACS Courier',                icon: 'mdi:package-variant-closed', color: '#d80010', schema: 'canonical',     supports_letters: false, supports_outgoing: false, sensor_slug: 'acs_courier',
@@ -4813,6 +4859,17 @@ const CARRIER_PRESETS = {
     // (#f58220). Incoming only — no outgoing sensors, no letters.
     express_one:  { label: 'Express One',                icon: 'mdi:package-variant-closed', color: '#f58220', schema: 'canonical',     supports_letters: false, supports_outgoing: false, sensor_slug: 'express_one',
                     track_parcel_service: { domain: 'express_one', field: 'tracking_code', supports_postal_code: false, country_by_user: { croatia: 'hr', bulgaria: 'bg' } } },
+    // Equick: cross-border parcels from China, handed to a local carrier at the destination.
+    // Code based, no account (sensor.equick_*). Sends no delivery window, weight or sender.
+    // Brand colour pixel-sampled from the integration's brand icon (#a50c13). Incoming only.
+    equick:       { label: 'Equick',                     icon: 'mdi:package-variant-closed', color: '#a50c13', schema: 'canonical',     supports_letters: false, supports_outgoing: false, sensor_slug: 'equick',
+                    track_parcel_service: { domain: 'equick', field: 'tracking_code', supports_postal_code: false } },
+    // Instabox (BE, DK, FI, NL, NO, SE): an account entry (incoming and outgoing parcels appear
+    // by themselves) and/or a tracking-codes entry, whose sensors are
+    // sensor.instabox_tracking_codes_*. Lockers use the pickup steps. Brand colour
+    // pixel-sampled from the integration's brand icon (#ff3e3e).
+    instabox:     { label: 'Instabox',                   icon: 'mdi:package-variant-closed', color: '#ff3e3e', schema: 'canonical',     supports_letters: false, supports_outgoing: true,  sensor_slug: 'instabox',
+                    track_parcel_service: { domain: 'instabox', field: 'tracking_code', supports_postal_code: false } },
     custom:       { label: 'Custom',                     icon: 'mdi:package-variant-closed', color: '#ed8c00', schema: 'canonical',     supports_letters: false, sensor_slug: null     }
 };
 
@@ -5231,6 +5288,10 @@ const GENERIC_ACCOUNT_HELP = {
     xlcourier: 'no_account_help',
     overseas_express: 'no_account_help',
     express_one: 'country_account_help',
+    postnl: 'hub_account_help',
+    equick: 'no_account_help',
+    instabox: 'codes_hub_account_help',
+    budbee: 'optional_account_help',
     mondial_relay: 'hub_account_help',
     hermes: 'optional_account_help',
     postnord: 'optional_account_help',
@@ -5459,6 +5520,8 @@ const BANNER_LOGO_METRICS = Object.freeze({
     xlcourier: [0,0,1,1,1,0.96316,0.92248],
     overseas_express: [0.06901,0.23307,0.86328,0.53125,1.625,0.64432,0],
     express_one: [0.06901,0.23307,0.86328,0.53125,1.625,0.64432,0],
+    equick: [0,0,1,1,1,0.94673,0.92871],
+    instabox: [0,0,1,1,1,0.86672,0],
 });
 // GENERATED:BANNER_LOGO_METRICS:END
 
@@ -6533,6 +6596,10 @@ class HaParcelCard extends HTMLElement {
             todayStart.setHours(0, 0, 0, 0);
 
             carrierLetters.forEach(letter => {
+                if (letter.in_mailbox) {
+                    postDelivered.push(letter);
+                    return;
+                }
                 if (!letter.delivery_date) {
                     // No date: treat as upcoming (still to be delivered / unknown)
                     postUpcoming.push(letter);
@@ -6574,8 +6641,13 @@ class HaParcelCard extends HTMLElement {
             bezorgd = bezorgd.filter(i => !postKeys.has(i.key));
         }
 
-        // Parcels the user removed from the card (jonisnet/ha-parcel-card#5).
+        // Parcels the user removed from the card (jonisnet/ha-parcel-card#5). They are kept
+        // aside so they can be shown again (jonisnet/ha-parcel-card#7).
         const keep = i => !this._isParcelRemoved(i);
+        const hiddenById = new Map();
+        for (const i of [...onderweg, ...bezorgd, ...verzondenUpcoming, ...verzondenDelivered]) {
+            if (!keep(i)) hiddenById.set(this._removedParcelId(i), i);
+        }
         onderweg = onderweg.filter(keep);
         bezorgd = bezorgd.filter(keep);
         verzondenUpcoming = verzondenUpcoming.filter(keep);
@@ -6584,7 +6656,8 @@ class HaParcelCard extends HTMLElement {
         return {
             onderweg, bezorgd,
             verzonden: { upcoming: verzondenUpcoming, delivered: verzondenDelivered },
-            post: { upcoming: postUpcoming, delivered: postDelivered }
+            post: { upcoming: postUpcoming, delivered: postDelivered },
+            hidden: [...hiddenById.values()]
         };
     }
 
@@ -6643,8 +6716,10 @@ class HaParcelCard extends HTMLElement {
 
         const letters = rawList.map((item, idx) => {
             // bpost (Mail Ahead) announces letters ahead of delivery: planned_delivery is the day
-            // it arrives, date the day it was scanned. PostNL only has date.
-            const dateStr = item.planned_delivery || item.date || item.delivery_date || null;
+            // it arrives, date the day it was scanned. PostNL only has date. DAO's mailbox
+            // notices only carry the moment the mail went in: delivered_at.
+            const dateStr = item.planned_delivery || item.date || item.delivery_date || item.delivered_at || null;
+            const dateLabel = item.delivered_at && dateStr === item.delivered_at ? this.formatDate(dateStr) : dateStr;
             const isPlaceholder = !!(item.image_url && /letter_placeholder/i.test(item.image_url));
             return {
                 is_letter: true,
@@ -6653,10 +6728,12 @@ class HaParcelCard extends HTMLElement {
                 key_generated: !(item.id || item.key),
                 name: item.title
                     || (item.sender ? `${this._t('mail_from')} ${item.sender}` : null)
-                    || (dateStr ? `${this._t('mail_from')} ${dateStr}` : this._t('letterbox_mail')),
+                    || (dateLabel ? `${this._t('mail_from')} ${dateLabel}` : this._t('letterbox_mail')),
                 status_message: item.unread ? this._t('unread') : this._t('letterbox_mail'),
                 delivery_date: dateStr,
                 unread: !!item.unread,
+                // DAO only reports mail once it is in the mailbox: never "still to be delivered".
+                in_mailbox: !!item.delivered_at,
                 image_url: item.image_url || '',
                 is_placeholder_image: isPlaceholder,
                 image_entity_picture: '',
@@ -7357,6 +7434,7 @@ class HaParcelCard extends HTMLElement {
             this._lastListFingerprint = fp;
             this.renderList(displayed);
         }
+        this._updateHiddenParcels(data);
     }
 
     // Renders the happy-path tracker: a small progress row (registered / in_transit /
@@ -7888,6 +7966,74 @@ class HaParcelCard extends HTMLElement {
         }
     }
 
+    // Whether this user can undo the removal: always for a mark kept in this browser, and for
+    // one in the shared store when this user may write it (not a non-admin under 'everyone').
+    _canRestoreParcel(item) {
+        const id = this._removedParcelId(item);
+        if (this._loadLocalRemoved()[id]) return true;
+        const scope = this._customNameScope();
+        return !!this._loadCustomNames()[id] && (scope !== 'everyone' || this._isAdmin());
+    }
+
+    _restoreParcel(item) {
+        const id = this._removedParcelId(item);
+        const local = this._loadLocalRemoved();
+        if (local[id]) {
+            const rest = { ...local };
+            delete rest[id];
+            this.__localRemoved = rest;
+            try { localStorage.setItem(this._localRemovedStorageKey(), JSON.stringify(rest)); } catch (e) { /* session only */ }
+        }
+        if (this._loadCustomNames()[id]) this._setCustomName(`removed|${item.carrier_type || ''}`, item.key, '');
+    }
+
+    // A quiet bar above "Add parcel" that lists the parcels removed from the card, each with a
+    // button to show it again. Only shown while there is something this user can bring back.
+    _renderHiddenParcels(data) {
+        const hidden = (data?.hidden || []).filter(i => this._canRestoreParcel(i));
+        this._hiddenParcels = new Map(hidden.map(i => [this._removedParcelId(i), i]));
+        if (!hidden.length) { this._hiddenParcelsOpen = false; return ''; }
+        const label = this._t('hidden_parcels').replace('{count}', hidden.length);
+        const rows = !this._hiddenParcelsOpen ? '' : hidden.map(i => {
+            const id = this._escapeHtml(this._removedParcelId(i));
+            const title = this._escapeHtml(i.custom_name || i.name || this._t('unknown'));
+            const carrier = this._escapeHtml(i.carrier_name || CARRIER_PRESETS[i.carrier_type]?.label || '');
+            const code = this._escapeHtml(i.barcode || i.key || '');
+            return `<div class="hidden-parcel-row">
+                <div class="hidden-parcel-text"><span class="hidden-parcel-title">${title}</span><span class="hidden-parcel-meta">${[carrier, code].filter(Boolean).join(' · ')}</span></div>
+                <button class="hidden-parcel-restore" type="button" data-id="${id}"><ha-icon icon="mdi:eye-outline"></ha-icon><span>${this._t('restore_parcel')}</span></button>
+            </div>`;
+        }).join('');
+        return `<div class="hidden-parcels-bar">
+            <button class="hidden-parcels-toggle" type="button" aria-expanded="${this._hiddenParcelsOpen ? 'true' : 'false'}">
+                <ha-icon icon="mdi:eye-off-outline"></ha-icon><span>${label}</span><ha-icon class="hidden-parcels-chevron" icon="${this._hiddenParcelsOpen ? 'mdi:chevron-up' : 'mdi:chevron-down'}"></ha-icon>
+            </button>
+            ${rows}
+        </div>`;
+    }
+
+    _updateHiddenParcels(data) {
+        const container = this.shadowRoot?.querySelector('.hidden-parcels-container');
+        if (!container) return;
+        const html = this._renderHiddenParcels(data);
+        if (html === this._lastHiddenParcelsHtml) return;
+        this._lastHiddenParcelsHtml = html;
+        container.innerHTML = html;
+        container.querySelector('.hidden-parcels-toggle')?.addEventListener('click', () => {
+            this._hiddenParcelsOpen = !this._hiddenParcelsOpen;
+            this._updateHiddenParcels(this.getData());
+        });
+        container.querySelectorAll('.hidden-parcel-restore').forEach(el => el.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const item = this._hiddenParcels?.get(e.currentTarget.dataset.id);
+            if (!item) return;
+            this._restoreParcel(item);
+            this._lastListFingerprint = null;
+            this.updateContent();
+            this._refreshCarrierPopupIfOpen();
+        }));
+    }
+
     async _handleRemoveParcelClick(e) {
         e.stopPropagation();
         const item = this._findParcelByKey(e.currentTarget.dataset.key);
@@ -8373,6 +8519,17 @@ class HaParcelCard extends HTMLElement {
             .carrier-popup-header ha-icon { color: var(--carrier-color, var(--accent)); }
             .carrier-popup-body { overflow-y: auto; padding: 8px 0; }
             .add-parcel-container:empty { display: none; }
+            .hidden-parcels-container:empty { display: none; }
+            .hidden-parcels-bar { padding: 6px 16px; border-top: 1px solid var(--divider-color); }
+            .hidden-parcels-toggle { display: inline-flex; align-items: center; gap: 6px; background: none; border: none; color: var(--secondary-text-color); font: inherit; font-size: 0.85em; cursor: pointer; padding: 4px 0; }
+            .hidden-parcels-toggle:hover { color: var(--primary-text-color); }
+            .hidden-parcels-toggle ha-icon, .hidden-parcel-restore ha-icon { --mdc-icon-size: 16px; width: 16px; height: 16px; display: inline-flex; }
+            .hidden-parcel-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px dashed var(--divider-color); }
+            .hidden-parcel-text { display: flex; flex-direction: column; min-width: 0; }
+            .hidden-parcel-title { font-size: 0.9em; overflow-wrap: anywhere; }
+            .hidden-parcel-meta { font-size: 0.8em; color: var(--secondary-text-color); overflow-wrap: anywhere; }
+            .hidden-parcel-restore { flex-shrink: 0; display: inline-flex; align-items: center; gap: 4px; background: none; border: 1px solid var(--divider-color); border-radius: 6px; color: var(--accent); font: inherit; font-size: 0.8em; font-weight: 600; cursor: pointer; padding: 4px 8px; }
+            .hidden-parcel-restore:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
             .add-parcel-bar { padding: 10px 16px; border-top: 1px solid var(--divider-color); background: var(--secondary-background-color, #f5f5f5); }
             .add-parcel-toggle { display: inline-flex; align-items: center; gap: 6px; background: none; border: none; color: var(--accent); font-size: 0.9em; font-weight: 600; cursor: pointer; padding: 4px 0; font-family: inherit; }
             .add-parcel-toggle:hover { text-decoration: underline; }
@@ -8420,7 +8577,7 @@ class HaParcelCard extends HTMLElement {
         const updateNotice = updateState.pending
             ? `<div class="update-notice"><span>${this._t('update_available').replace('{version}', updateState.pending)}</span><button type="button">${this._t('reload')}</button></div>`
             : '';
-        this.shadowRoot.innerHTML = cssBlock + `<ha-card>${updateNotice}${layoutOrder.map(b => blocks[b] || '').join('')}<div class="add-parcel-container">${this._renderAddParcelForm()}</div></ha-card>`;
+        this.shadowRoot.innerHTML = cssBlock + `<ha-card>${updateNotice}${layoutOrder.map(b => blocks[b] || '').join('')}<div class="hidden-parcels-container"></div><div class="add-parcel-container">${this._renderAddParcelForm()}</div></ha-card>`;
         this._isRendered = true;
         this.shadowRoot.querySelector('.update-notice button')
             ?.addEventListener('click', () => window.location.reload());
@@ -8437,6 +8594,8 @@ class HaParcelCard extends HTMLElement {
         this._bindCustomNameEvents(this.shadowRoot);
         this._bindRawDataButtons(this.shadowRoot);
         this._bindAddParcelEvents(this.shadowRoot.querySelector('.add-parcel-container'));
+        this._lastHiddenParcelsHtml = null;
+        this._updateHiddenParcels(this.getData());
         this.updateAnimation(displayed);
     }
 }
@@ -9198,7 +9357,6 @@ class HaParcelCardEditor extends LitElement {
             austrian_post: 'austrian_post_account_help',
             helthjem: 'helthjem_account_help',
             dynalogic: 'dynalogic_account_help',
-            budbee: 'budbee_account_help',
             nova_post: 'nova_post_account_help',
             delhivery: 'delhivery_account_help',
             sunyou: 'sunyou_account_help',

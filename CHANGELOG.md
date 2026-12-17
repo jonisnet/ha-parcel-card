@@ -1,14 +1,34 @@
 # Changelog
 
-## [Unreleased]
+## [2.0.10] — 2026-12-17
 
 ### Added
 
-- **PostNL: "Add parcel"** — ha-postnl can now follow tracking codes without an account (one
-  entry per delivery postcode, `postnl.track_parcel` / `postnl.untrack_parcel`). The PostNL
-  preset declares that action, so "Add parcel" and "Remove from Home Assistant" appear once such
-  an entry exists; the postcode of the configured carrier goes along. Without one, nothing
-  changes: the button only shows while the integration offers the action.
+- **Equick** — new carrier from the ha-parcel-integrations family: cross-border parcels from
+  China, handed to a local carrier at the destination. Code based, with "Add parcel" and
+  "Remove from Home Assistant".
+- **Instabox** — new carrier (Belgium, Denmark, Finland, the Netherlands, Norway and Sweden),
+  with an account (incoming and outgoing parcels appear by themselves) and/or a tracking-codes
+  entry. Supports "Add parcel", "Remove from Home Assistant", the Sent tab and locker pickups.
+  The card now supports 97 carriers.
+- **DAO letters** — ha-dao 2.1.0 reports "Post i din postkasse" notices. They now show in the
+  Letters tab, under Delivered (DAO only sends them once the mail is in your mailbox; there is
+  no scan).
+- **PostNL: "Add parcel" for tracking codes** (#6, thanks @LaurensVR3) — ha-postnl can follow
+  tracking codes without an account (one entry per delivery postcode, `postnl.track_parcel` /
+  `postnl.untrack_parcel`). "Add parcel" and "Remove from Home Assistant" appear for PostNL once
+  a ha-postnl release with this mode is installed and such an entry exists; the postcode of the
+  configured carrier goes along. Without one, nothing changes.
+- **Show a hidden parcel again** (#7) — parcels removed with "Only from this card" are listed
+  under "Hidden parcels" at the bottom of the card, each with a "Show again" button. Before,
+  there was no way back.
+
+### Fixed
+
+- **USPS: "Add parcel" and "Remove from Home Assistant" work again** with ha-usps 2.1.1, which
+  renamed the account field of its actions to `config_entry_id`.
+- **Budbee:** the editor no longer says Budbee has no account; since ha-budbee 1.1.0 it has one.
+- The editor's letters hint now names every carrier with letters: PostNL, bpost, USPS and DAO.
 
 ## [2.0.9] — 2026-12-14
 

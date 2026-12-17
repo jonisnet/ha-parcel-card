@@ -10,7 +10,7 @@ These options apply to the card as a whole.
 | `days_back` | number | `90`* | Days to keep delivered parcels visible |
 | `show_delivered` | boolean | `true` | Show the Delivered tab |
 | `show_sent` | boolean | `true` | Show the Sent tab |
-| `show_letters` | boolean | `true` | Show the Letters tab (PostNL only) |
+| `show_letters` | boolean | `true` | Show the Letters tab (PostNL, bpost, USPS and DAO) |
 | `default_tab` | string | `in_transit` | Tab the card opens on: `in_transit`, `delivered`, `sent` or `post`. A dashboard URL with `?parcel_tab=…` overrides it; see [Opening the card on a tab from a notification](tips.md#opening-the-card-on-a-tab-from-a-notification) |
 | `show_animation` | boolean | `true` | Show the SVG delivery tracker and current-step illustration; during delivery, show the existing vehicle GIF or carrier chip |
 | `show_header` | boolean | `true` | Show the header with title and statistics |
@@ -23,7 +23,7 @@ These options apply to the card as a whole.
 | `custom_name_scope` | string | `everyone` | Show an "Add name" control in each parcel's detail panel, letting you give it a short custom label (e.g. "Birthday gift") instead of just a tracking code. `off` hides the control entirely; `device` saves names in this browser only; `me` saves them to your Home Assistant account (synced across your own devices); `everyone` saves them instance-wide for every user to see. See the note below |
 | `show_sender_with_custom_name` | boolean | `true` | When a parcel has a custom name, show its sender after it in dimmed text (`Birthday gift · Example Store`), since the custom name replaces the "Parcel from …" title. Parcels without a sender keep just the custom name |
 | `show_contents` | boolean | `true` | Show what is in the parcel (the integration's `contents` field: a shop's item titles, or text set with the integration's `update_contents` action) as a small line under the parcel's title. Hidden when it only repeats the custom name |
-| `show_remove_button` | boolean | `true` | Show a small "Remove" control in each parcel's detail panel. It offers **Remove from Home Assistant** (calls the carrier integration's `untrack_parcel` action, only offered when that integration has one) and **Only from this card** (hides the parcel in the card; the only choice for account-based carriers like PostNL or DPD). Removed parcels are remembered in the same place as custom names (`custom_name_scope`); for a non-admin user under `everyone` they are remembered in that browser only |
+| `show_remove_button` | boolean | `true` | Show a small "Remove" control in each parcel's detail panel. It offers **Remove from Home Assistant** (calls the carrier integration's `untrack_parcel` action, only offered when that integration has one) and **Only from this card** (hides the parcel in the card; the only choice for account-based carriers like PostNL or DPD). Removed parcels are remembered in the same place as custom names (`custom_name_scope`); for a non-admin user under `everyone` they are remembered in that browser only. A **Hidden parcels** list at the bottom of the card brings them back with **Show again** |
 | `sort_order` | string | `auto` | `auto` (recommended) shows the soonest-arriving parcel first in In Transit and Sent, and the most recently delivered parcel first in Delivered. `newest_first`/`oldest_first` pin one direction everywhere instead. See the note below |
 | `group_by_carrier` | boolean | `true` | Group parcels into per-carrier sections. Set to `false` for one flat list sorted purely by `sort_order`, interleaving carriers directly instead of showing all of one carrier's parcels before the next |
 | `layout_order` | list | `[header, animation, tabs, list]` | Order of card sections |
@@ -74,7 +74,7 @@ Normally the card generates sensor entity IDs automatically from `type` and `use
 | `entity_delivered` | string | Sensor for delivered incoming parcels |
 | `entity_outgoing` | string | Sensor for outgoing parcels in transit (only for carriers with a Sent tab — see [Carrier types](#carrier-types)) |
 | `entity_outgoing_delivered` | string | Sensor for delivered outgoing parcels (only for carriers with a Sent tab — see [Carrier types](#carrier-types)) |
-| `entity_letters` | string | Sensor for PostNL letterbox mail (PostNL only) |
+| `entity_letters` | string | Sensor for letterbox mail (PostNL, bpost, USPS and DAO) |
 
 ---
 
@@ -107,7 +107,7 @@ Normally the card generates sensor entity IDs automatically from `type` and `use
 | `correos` | Correos | [ha-parcel-integrations/ha-correos](https://github.com/ha-parcel-integrations/ha-correos) | — | — | ✅ |
 | `ctt` | CTT | [ha-parcel-integrations/ha-ctt](https://github.com/ha-parcel-integrations/ha-ctt) | — | — | ✅ |
 | `danske_fragtmaend` | Danske Fragtmænd | [ha-parcel-integrations/ha-danske-fragtmaend](https://github.com/ha-parcel-integrations/ha-danske-fragtmaend) | — | — | ✅ |
-| `dao` | DAO | [ha-parcel-integrations/ha-dao](https://github.com/ha-parcel-integrations/ha-dao) | — | ✅ | ✅ |
+| `dao` | DAO | [ha-parcel-integrations/ha-dao](https://github.com/ha-parcel-integrations/ha-dao) | ✅ | ✅ | ✅ |
 | `delhivery` | Delhivery | [ha-parcel-integrations/ha-delhivery](https://github.com/ha-parcel-integrations/ha-delhivery) | — | — | ✅ |
 | `dhl_global` | DHL | [ha-parcel-integrations/ha-dhl](https://github.com/ha-parcel-integrations/ha-dhl) | — | ✅ | ✅ |
 | `dhl` | DHL NL | [ha-parcel-integrations/ha-dhl-nl](https://github.com/ha-parcel-integrations/ha-dhl-nl) | — | ✅ | — |
@@ -120,6 +120,7 @@ Normally the card generates sensor entity IDs automatically from `type` and `use
 | `elta_courier` | ELTA Courier | [ha-parcel-integrations/ha-elta-courier](https://github.com/ha-parcel-integrations/ha-elta-courier) | — | — | ✅ |
 | `emile` | eMile | [ha-parcel-integrations/ha-emile](https://github.com/ha-parcel-integrations/ha-emile) | — | — | ✅ |
 | `evri` | Evri | [ha-parcel-integrations/ha-evri](https://github.com/ha-parcel-integrations/ha-evri) | — | ✅ | ✅ |
+| `equick` | Equick | [ha-parcel-integrations/ha-equick](https://github.com/ha-parcel-integrations/ha-equick) | — | — | ✅ |
 | `express_one` | Express One | [ha-parcel-integrations/ha-express-one](https://github.com/ha-parcel-integrations/ha-express-one) | — | — | ✅ |
 | `fan_courier` | FAN Courier | [ha-parcel-integrations/ha-fan-courier](https://github.com/ha-parcel-integrations/ha-fan-courier) | — | — | ✅ |
 | `fedex` | FedEx | [ha-parcel-integrations/ha-fedex](https://github.com/ha-parcel-integrations/ha-fedex) | — | — | ✅ |
@@ -131,6 +132,7 @@ Normally the card generates sensor entity IDs automatically from `type` and `use
 | `hermes` | Hermes | [ha-parcel-integrations/ha-hermes](https://github.com/ha-parcel-integrations/ha-hermes) | — | — | ✅ |
 | `hrvatska_posta` | Hrvatska pošta | [ha-parcel-integrations/ha-hrvatska-posta](https://github.com/ha-parcel-integrations/ha-hrvatska-posta) | — | — | ✅ |
 | `ics_courier` | ICS Courier | [ha-parcel-integrations/ha-ics-courier](https://github.com/ha-parcel-integrations/ha-ics-courier) | — | — | ✅ |
+| `instabox` | Instabox | [ha-parcel-integrations/ha-instabox](https://github.com/ha-parcel-integrations/ha-instabox) | — | ✅ | ✅ |
 | `inpost` | InPost | [ha-parcel-integrations/ha-inpost](https://github.com/ha-parcel-integrations/ha-inpost) | — | — | ✅ |
 | `laposte` | La Poste | [ha-parcel-integrations/ha-laposte](https://github.com/ha-parcel-integrations/ha-laposte) | — | — | ✅ |
 | `magyar_posta` | Magyar Posta | [ha-parcel-integrations/ha-magyar-posta](https://github.com/ha-parcel-integrations/ha-magyar-posta) | — | — | ✅ |
@@ -152,7 +154,7 @@ Normally the card generates sensor entity IDs automatically from `type` and `use
 | `poste_italiane` | Poste Italiane | [ha-parcel-integrations/ha-poste-italiane](https://github.com/ha-parcel-integrations/ha-poste-italiane) | — | — | ✅ |
 | `posten_bring` | Posten Bring | [ha-parcel-integrations/ha-posten-bring](https://github.com/ha-parcel-integrations/ha-posten-bring) | — | ✅ | — |
 | `posti` | Posti | [ha-parcel-integrations/ha-posti](https://github.com/ha-parcel-integrations/ha-posti) | — | — | ✅ |
-| `postnl` | PostNL | [ha-parcel-integrations/ha-postnl](https://github.com/ha-parcel-integrations/ha-postnl) | ✅ | ✅ | — |
+| `postnl` | PostNL | [ha-parcel-integrations/ha-postnl](https://github.com/ha-parcel-integrations/ha-postnl) | ✅ | ✅ | ✅ |
 | `postnord` | PostNord | [ha-parcel-integrations/ha-postnord](https://github.com/ha-parcel-integrations/ha-postnord) | — | ✅ | ✅ |
 | `posta_slovenije` | Pošta Slovenije | [ha-parcel-integrations/ha-posta-slovenije](https://github.com/ha-parcel-integrations/ha-posta-slovenije) | — | ✅ | ✅ |
 | `posta_srbije` | Pošta Srbije | [ha-parcel-integrations/ha-posta-srbije](https://github.com/ha-parcel-integrations/ha-posta-srbije) | — | — | ✅ |
@@ -183,7 +185,7 @@ Normally the card generates sensor entity IDs automatically from `type` and `use
     Both were removed in this v2.0 release, as announced ahead of time — see [Installation](../installation.md#postnl). The stable [hki-parcels-card](https://github.com/jonisnet/hki-parcels-card) v1.x line still supports both.
 
 !!! note "Generated from the card itself"
-    This table lists every carrier type the card knows, with each capability read from the carrier's own integration: **Sent tab** when it has an `outgoing_parcels` sensor, **Add parcel from card** when it has a `track_parcel` service, **Letters** for PostNL's MyMail, bpost's Mail Ahead and USPS Informed Delivery. Carriers without a Sent tab ignore `entity_outgoing`/`entity_outgoing_delivered`.
+    This table lists every carrier type the card knows, with each capability read from the carrier's own integration: **Sent tab** when it has an `outgoing_parcels` sensor, **Add parcel from card** when it has a `track_parcel` service, **Letters** for PostNL's MyMail, bpost's Mail Ahead, USPS Informed Delivery and DAO's mailbox notices. Carriers without a Sent tab ignore `entity_outgoing`/`entity_outgoing_delivered`.
 
 !!! note "`dhl` vs `dhl_global`"
     `dhl` is **DHL NL** ([ha-dhl-nl](https://github.com/ha-parcel-integrations/ha-dhl-nl)) and keeps its type name so existing cards keep working. `dhl_global` is the separate [ha-dhl](https://github.com/ha-parcel-integrations/ha-dhl) integration (DHL Paket Germany, DHL Parcel Poland, DHL Express and DHL's wider network by tracking code). Both create `sensor.dhl_*` entities; the card tells them apart through Home Assistant's entity registry.

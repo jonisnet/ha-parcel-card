@@ -1,6 +1,6 @@
 # HA Parcel Card
 
-A multi-carrier parcel tracking card for Home Assistant. Track parcels from all 95 carriers of the [ha-parcel-integrations](https://github.com/ha-parcel-integrations) family — PostNL, DHL, DPD, UPS, FedEx, USPS, GLS, bpost, La Poste, Evri and many more — in a single unified view, with support for letterbox mail images.
+A multi-carrier parcel tracking card for Home Assistant. Track parcels from all 97 carriers of the [ha-parcel-integrations](https://github.com/ha-parcel-integrations) family — PostNL, DHL, DPD, UPS, FedEx, USPS, GLS, bpost, La Poste, Evri and many more — in a single unified view, with support for letterbox mail images.
 
 !!! note
     This card was created for the visual editor in Home Assistant. It is possible that the documentation is not complete for all features.
@@ -19,7 +19,7 @@ Every supported carrier, with its integration and what it supports, is listed un
 
 ### :package: Parcel tracking
 
-- **Multi-carrier** — any of the 95 supported carriers side by side; add the same carrier multiple times for multiple accounts or hubs
+- **Multi-carrier** — any of the 97 supported carriers side by side; add the same carrier multiple times for multiple accounts or hubs
 - **Automatic sensor names** — enter only the account name; the card builds all sensor entity IDs automatically, for both known naming schemes
 - **Four tabs** — In Transit · Delivered · Sent · Letters
 - **Split sections** — both Sent and Letters are split into *Still to be delivered* and *Delivered*
@@ -35,7 +35,7 @@ Click a carrier's logo in the multi-carrier combo banner to open a popup listing
 
 ### Remove a parcel
 
-Every parcel's detail panel has a small **Remove** control — handy for a cancelled order that stays on "unknown" forever. **Remove from Home Assistant** calls the integration's own `untrack_parcel` action, so the integration stops tracking the code; it is only offered when the integration has that action. **Only from this card** hides the parcel in the card and works for every carrier, including account-based ones. Toggle it off with `show_remove_button: false`.
+Every parcel's detail panel has a small **Remove** control — handy for a cancelled order that stays on "unknown" forever. **Remove from Home Assistant** calls the integration's own `untrack_parcel` action, so the integration stops tracking the code; it is only offered when the integration has that action. **Only from this card** hides the parcel in the card and works for every carrier, including account-based ones. Hidden parcels are listed under **Hidden parcels** at the bottom of the card, each with a **Show again** button. Toggle it off with `show_remove_button: false`.
 
 ### Add parcel support
 
@@ -47,7 +47,7 @@ For GLS and Trunkrs, which can have multiple hubs (one per postal code), the car
 
 ### :email: Letterbox mail
 
-- **PostNL, bpost and USPS letters** — dedicated tab with scan images matched automatically from `image.*` entities
+- **PostNL, bpost, USPS and DAO letters** — dedicated tab with scan images matched automatically from `image.*` entities (DAO sends a notice when mail is in your mailbox, without a scan)
 - **Works across ha-postnl versions** — matching is based on the `mailitem-xxx` ID, not the entity name, so it survives integration updates
 
 ### :art: Visual interface
