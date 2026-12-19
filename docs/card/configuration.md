@@ -8,6 +8,7 @@ These options apply to the card as a whole.
 | ------ | ---- | ------- | ----------- |
 | `title` | string | `Parcels` | Title shown in the card header |
 | `days_back` | number | `90`* | Days to keep delivered parcels visible |
+| `visible_parcels` | number | _(standard height)_ | How many parcels the list shows at once; scroll the list for the rest. `0` always shows every parcel. Not set: a fixed height that fits about 4. There is no limit on the number of parcels in the list itself |
 | `show_delivered` | boolean | `true` | Show the Delivered tab |
 | `show_sent` | boolean | `true` | Show the Sent tab |
 | `show_letters` | boolean | `true` | Show the Letters tab (PostNL, bpost, USPS and DAO) |

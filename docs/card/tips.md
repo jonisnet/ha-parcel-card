@@ -32,6 +32,18 @@ By default, In Transit and Sent show the soonest-arriving parcel first within ea
 
 ---
 
+## Showing more parcels at once
+
+There is no limit on the number of parcels, but the list has a fixed height that fits about 4 of them; scroll inside the list to see the rest. Set **Number of visible parcels** in the editor (under **Basic Settings**), or `visible_parcels` in YAML, to choose how many you see at once. It applies to every tab.
+
+```yaml
+visible_parcels: 10   # Show 10 parcels, scroll for the rest
+```
+
+Use `0` to always show every parcel without scrolling inside the card.
+
+---
+
 ## Limiting the history period
 
 Use `days_back` to control how far back delivered parcels are shown. A shorter period keeps the Delivered tab manageable.

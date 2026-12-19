@@ -69,6 +69,8 @@
     "section_basic": "Základní nastavení",
     "label_card_title": "Název karty",
     "label_days_back": "Počet dní historie doručení",
+    "label_visible_parcels": "Počet viditelných zásilek",
+    "visible_parcels_help": "Kolik zásilek je vidět najednou; pro zobrazení ostatních posuňte seznam. Nechte prázdné pro standardní výšku (asi 4), nebo zadejte 0, aby se vždy zobrazily všechny zásilky.",
     "section_carriers": "Dopravci",
     "btn_add_carrier": "+ Přidat dopravce",
     "section_layout": "Pořadí rozvržení",

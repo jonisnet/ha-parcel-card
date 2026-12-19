@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.0.12] — 2026-12-19
+
+### Added
+
+- **Number of visible parcels** (#8, thanks @EvertJob) — choose how many parcels the list shows
+  before it scrolls, in the editor under **Basic Settings** or with `visible_parcels`. Enter `0`
+  to always show every parcel. The card never had a limit on the number of parcels, but the list
+  had a fixed height that fits about 4, with the rest behind a scroll. That stays the default.
+
 ## [2.0.11] — 2026-12-19
 
 ### Added

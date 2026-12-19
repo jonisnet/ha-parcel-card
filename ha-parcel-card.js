@@ -87,7 +87,7 @@ window.HAParcelCard.getSelectValue = window.HAParcelCard.getSelectValue || ((ev,
 
 (async () => {
 const { LitElement, html, css } = await window.HAParcelCard.whenLit();
-const CARD_VERSION = 'v2.0.11';
+const CARD_VERSION = 'v2.0.12';
 console.info(`%c HA-PARCEL-CARD %c ${CARD_VERSION} `, 'color: white; background: #ed8c00; font-weight: bold;', 'color: #ed8c00; background: white; font-weight: bold;');
 
 const DEFAULT_CARRIER_ICON = 'mdi:package-variant-closed';
@@ -200,6 +200,8 @@ const TRANSLATIONS = {
         section_basic: 'Basic Settings',
         label_card_title: 'Card title',
         label_days_back: 'Days to show delivery history',
+        label_visible_parcels: 'Number of visible parcels',
+        visible_parcels_help: 'How many parcels are visible at once; scroll the list for the rest. Leave empty for the standard height (about 4), or enter 0 to always show all parcels.',
         section_carriers: 'Carriers',
         btn_add_carrier: '+ Add carrier',
         section_layout: 'Layout Order',
@@ -407,6 +409,8 @@ const TRANSLATIONS = {
         section_basic: 'Basis Instellingen',
         label_card_title: 'Kaartnaam',
         label_days_back: 'Aantal dagen geschiedenis (bezorgd)',
+        label_visible_parcels: 'Aantal zichtbare pakketten',
+        visible_parcels_help: 'Hoeveel pakketten je tegelijk ziet; voor de rest scrol je in de lijst. Laat leeg voor de standaardhoogte (ongeveer 4) of vul 0 in om altijd alle pakketten te tonen.',
         section_carriers: 'Carriers',
         btn_add_carrier: '+ Carrier toevoegen',
         section_layout: 'Layout Volgorde',
@@ -615,6 +619,8 @@ const TRANSLATIONS = {
         section_basic: 'Основни настройки',
         label_card_title: 'Заглавие на картата',
         label_days_back: 'Дни за показване на историята на доставките',
+        label_visible_parcels: 'Брой видими пратки',
+        visible_parcels_help: 'Колко пратки се виждат едновременно; превъртете списъка за останалите. Оставете празно за стандартната височина (около 4) или въведете 0, за да се показват винаги всички пратки.',
         section_carriers: 'Превозвачи',
         btn_add_carrier: '+ Добави превозвач',
         section_layout: 'Ред на подредбата',
@@ -823,6 +829,8 @@ const TRANSLATIONS = {
         section_basic: 'Základní nastavení',
         label_card_title: 'Název karty',
         label_days_back: 'Počet dní historie doručení',
+        label_visible_parcels: 'Počet viditelných zásilek',
+        visible_parcels_help: 'Kolik zásilek je vidět najednou; pro zobrazení ostatních posuňte seznam. Nechte prázdné pro standardní výšku (asi 4), nebo zadejte 0, aby se vždy zobrazily všechny zásilky.',
         section_carriers: 'Dopravci',
         btn_add_carrier: '+ Přidat dopravce',
         section_layout: 'Pořadí rozvržení',
@@ -1031,6 +1039,8 @@ const TRANSLATIONS = {
         section_basic: 'Grundlæggende indstillinger',
         label_card_title: 'Kortets titel',
         label_days_back: 'Antal dage der vises leveringshistorik for',
+        label_visible_parcels: 'Antal synlige pakker',
+        visible_parcels_help: 'Hvor mange pakker der er synlige ad gangen; rul i listen for at se resten. Lad feltet være tomt for standardhøjden (ca. 4), eller skriv 0 for altid at vise alle pakker.',
         section_carriers: 'Transportører',
         btn_add_carrier: '+ Tilføj transportør',
         section_layout: 'Layoutrækkefølge',
@@ -1239,6 +1249,8 @@ const TRANSLATIONS = {
         section_basic: 'Grundeinstellungen',
         label_card_title: 'Kartentitel',
         label_days_back: 'Anzahl Tage Zustellverlauf',
+        label_visible_parcels: 'Anzahl sichtbarer Pakete',
+        visible_parcels_help: 'Wie viele Pakete gleichzeitig sichtbar sind; für den Rest in der Liste scrollen. Leer lassen für die Standardhöhe (etwa 4) oder 0 eingeben, um immer alle Pakete zu zeigen.',
         section_carriers: 'Zustelldienste',
         btn_add_carrier: '+ Zustelldienst hinzufügen',
         section_layout: 'Layout-Reihenfolge',
@@ -1447,6 +1459,8 @@ const TRANSLATIONS = {
         section_basic: 'Ajustes básicos',
         label_card_title: 'Título de la tarjeta',
         label_days_back: 'Días de historial de entregas a mostrar',
+        label_visible_parcels: 'Número de paquetes visibles',
+        visible_parcels_help: 'Cuántos paquetes se ven a la vez; desplázate por la lista para ver el resto. Déjalo vacío para la altura estándar (unos 4) o escribe 0 para mostrar siempre todos los paquetes.',
         section_carriers: 'Transportistas',
         btn_add_carrier: '+ Añadir transportista',
         section_layout: 'Orden del diseño',
@@ -1655,6 +1669,8 @@ const TRANSLATIONS = {
         section_basic: 'Perusasetukset',
         label_card_title: 'Kortin otsikko',
         label_days_back: 'Toimitushistorian näyttöpäivien määrä',
+        label_visible_parcels: 'Näkyvien pakettien määrä',
+        visible_parcels_help: 'Kuinka monta pakettia näkyy kerralla; vieritä luetteloa nähdäksesi loput. Jätä tyhjäksi, jos haluat vakiokorkeuden (noin 4), tai anna 0, jos haluat aina näyttää kaikki paketit.',
         section_carriers: 'Kuljetusyhtiöt',
         btn_add_carrier: '+ Lisää kuljetusyhtiö',
         section_layout: 'Asettelujärjestys',
@@ -1863,6 +1879,8 @@ const TRANSLATIONS = {
         section_basic: 'Paramètres de base',
         label_card_title: 'Titre de la carte',
         label_days_back: 'Nombre de jours d\'historique de livraison',
+        label_visible_parcels: 'Nombre de colis visibles',
+        visible_parcels_help: 'Nombre de colis visibles à la fois ; faites défiler la liste pour voir les autres. Laissez vide pour la hauteur standard (environ 4) ou saisissez 0 pour toujours afficher tous les colis.',
         section_carriers: 'Transporteurs',
         btn_add_carrier: '+ Ajouter un transporteur',
         section_layout: 'Ordre de la mise en page',
@@ -2071,6 +2089,8 @@ const TRANSLATIONS = {
         section_basic: 'मूल सेटिंग्स',
         label_card_title: 'कार्ड शीर्षक',
         label_days_back: 'डिलीवरी इतिहास दिखाने के दिन',
+        label_visible_parcels: 'दिखने वाले पार्सल की संख्या',
+        visible_parcels_help: 'एक साथ कितने पार्सल दिखें; बाकी देखने के लिए सूची को स्क्रॉल करें। सामान्य ऊँचाई (लगभग 4) के लिए खाली छोड़ें, या हमेशा सभी पार्सल दिखाने के लिए 0 डालें।',
         section_carriers: 'कैरियर',
         btn_add_carrier: '+ कैरियर जोड़ें',
         section_layout: 'लेआउट क्रम',
@@ -2279,6 +2299,8 @@ const TRANSLATIONS = {
         section_basic: 'Alapbeállítások',
         label_card_title: 'Kártya címe',
         label_days_back: 'Kézbesítési előzmény napjai',
+        label_visible_parcels: 'Látható csomagok száma',
+        visible_parcels_help: 'Hány csomag látszik egyszerre; a többihez görgesd a listát. Hagyd üresen a szokásos magassághoz (körülbelül 4), vagy írj be 0-t, hogy mindig minden csomag látszódjon.',
         section_carriers: 'Szolgáltatók',
         btn_add_carrier: '+ Szolgáltató hozzáadása',
         section_layout: 'Elrendezés sorrendje',
@@ -2487,6 +2509,8 @@ const TRANSLATIONS = {
         section_basic: 'Impostazioni di base',
         label_card_title: 'Titolo della scheda',
         label_days_back: 'Giorni di cronologia consegne da mostrare',
+        label_visible_parcels: 'Numero di pacchi visibili',
+        visible_parcels_help: 'Quanti pacchi sono visibili contemporaneamente; scorri l\'elenco per vedere gli altri. Lascia vuoto per l\'altezza standard (circa 4) o inserisci 0 per mostrare sempre tutti i pacchi.',
         section_carriers: 'Corrieri',
         btn_add_carrier: '+ Aggiungi corriere',
         section_layout: 'Ordine del layout',
@@ -2695,6 +2719,8 @@ const TRANSLATIONS = {
         section_basic: 'Grunnleggende innstillinger',
         label_card_title: 'Korttittel',
         label_days_back: 'Antall dager leveringshistorikk skal vises',
+        label_visible_parcels: 'Antall synlige pakker',
+        visible_parcels_help: 'Hvor mange pakker som er synlige samtidig; rull i listen for å se resten. La feltet stå tomt for standardhøyden (omtrent 4), eller skriv 0 for alltid å vise alle pakker.',
         section_carriers: 'Transportører',
         btn_add_carrier: '+ Legg til transportør',
         section_layout: 'Layoutrekkefølge',
@@ -2903,6 +2929,8 @@ const TRANSLATIONS = {
         section_basic: 'Ustawienia podstawowe',
         label_card_title: 'Tytuł karty',
         label_days_back: 'Liczba dni historii dostaw do pokazania',
+        label_visible_parcels: 'Liczba widocznych paczek',
+        visible_parcels_help: 'Ile paczek widać jednocześnie; przewiń listę, aby zobaczyć pozostałe. Pozostaw puste, aby użyć standardowej wysokości (około 4), lub wpisz 0, aby zawsze pokazywać wszystkie paczki.',
         section_carriers: 'Przewoźnicy',
         btn_add_carrier: '+ Dodaj przewoźnika',
         section_layout: 'Kolejność układu',
@@ -3111,6 +3139,8 @@ const TRANSLATIONS = {
         section_basic: 'Definições básicas',
         label_card_title: 'Título do cartão',
         label_days_back: 'Número de dias de histórico de entregas a mostrar',
+        label_visible_parcels: 'Número de encomendas visíveis',
+        visible_parcels_help: 'Quantas encomendas são visíveis ao mesmo tempo; desloque a lista para ver as restantes. Deixe vazio para a altura padrão (cerca de 4) ou introduza 0 para mostrar sempre todas as encomendas.',
         section_carriers: 'Transportadoras',
         btn_add_carrier: '+ Adicionar transportadora',
         section_layout: 'Ordem do layout',
@@ -3319,6 +3349,8 @@ const TRANSLATIONS = {
         section_basic: 'Setări de bază',
         label_card_title: 'Titlul cardului',
         label_days_back: 'Zile de afișat din istoricul livrărilor',
+        label_visible_parcels: 'Numărul de colete vizibile',
+        visible_parcels_help: 'Câte colete sunt vizibile simultan; derulează lista pentru restul. Lasă gol pentru înălțimea standard (aproximativ 4) sau introdu 0 pentru a afișa mereu toate coletele.',
         section_carriers: 'Curieri',
         btn_add_carrier: '+ Adaugă curier',
         section_layout: 'Ordinea aspectului',
@@ -3527,6 +3559,8 @@ const TRANSLATIONS = {
         section_basic: 'Základné nastavenia',
         label_card_title: 'Názov karty',
         label_days_back: 'Počet dní histórie doručenia',
+        label_visible_parcels: 'Počet viditeľných zásielok',
+        visible_parcels_help: 'Koľko zásielok je vidieť naraz; ostatné zobrazíte posúvaním zoznamu. Nechajte prázdne pre štandardnú výšku (asi 4) alebo zadajte 0, aby sa vždy zobrazili všetky zásielky.',
         section_carriers: 'Dopravcovia',
         btn_add_carrier: '+ Pridať dopravcu',
         section_layout: 'Poradie rozloženia',
@@ -3735,6 +3769,8 @@ const TRANSLATIONS = {
         section_basic: 'Grundinställningar',
         label_card_title: 'Kortets titel',
         label_days_back: 'Antal dagar att visa leveranshistorik',
+        label_visible_parcels: 'Antal synliga paket',
+        visible_parcels_help: 'Hur många paket som syns samtidigt; rulla i listan för att se resten. Lämna tomt för standardhöjden (cirka 4) eller ange 0 för att alltid visa alla paket.',
         section_carriers: 'Transportörer',
         btn_add_carrier: '+ Lägg till transportör',
         section_layout: 'Layoutordning',
@@ -3943,6 +3979,8 @@ const TRANSLATIONS = {
         section_basic: 'Основні налаштування',
         label_card_title: 'Заголовок картки',
         label_days_back: 'Кількість днів історії доставки',
+        label_visible_parcels: 'Кількість видимих посилок',
+        visible_parcels_help: 'Скільки посилок видно одночасно; прокрутіть список, щоб побачити решту. Залиште порожнім для стандартної висоти (приблизно 4) або введіть 0, щоб завжди показувати всі посилки.',
         section_carriers: 'Перевізники',
         btn_add_carrier: '+ Додати перевізника',
         section_layout: 'Порядок розташування',
@@ -8324,6 +8362,47 @@ class HaParcelCard extends HTMLElement {
         );
         this._bindCustomNameEvents(listEl);
         this._bindRawDataButtons(listEl);
+        this._watchListHeight();
+    }
+
+    // `visible_parcels` (GH issue #8): how many rows the list shows before it scrolls. Unset
+    // keeps the stylesheet's fixed height; 0 shows everything.
+    _visibleParcels() {
+        const raw = this.config.visible_parcels;
+        if (raw === undefined || raw === null || raw === '') return null;
+        const count = Math.floor(Number(raw));
+        return Number.isFinite(count) && count >= 0 ? count : null;
+    }
+
+    // Rows differ in height (contents line, wrapped titles, section headers), so the height is
+    // measured instead of calculated, and again whenever the card or a row changes size.
+    _watchListHeight() {
+        this._listObserver?.disconnect();
+        this._listObserver = null;
+        const listEl = this.shadowRoot.querySelector('.list');
+        if (!listEl || this._visibleParcels() === null) return;
+        this._applyListHeight();
+        this._listObserver = new ResizeObserver(() => this._applyListHeight());
+        this._listObserver.observe(listEl);
+        listEl.querySelectorAll('.parcel').forEach(row => this._listObserver.observe(row));
+    }
+
+    _applyListHeight() {
+        const listEl = this.shadowRoot.querySelector('.list');
+        const count = this._visibleParcels();
+        if (!listEl || count === null) return;
+        const rows = [...listEl.querySelectorAll('.parcel')];
+        if (count === 0 || rows.length <= count) {
+            listEl.style.maxHeight = 'none';
+            return;
+        }
+        const last = rows[count - 1];
+        if (!last.offsetHeight) return; // not visible yet; the observer calls again
+        let height = last.offsetTop + last.offsetHeight - listEl.offsetTop;
+        // An opened parcel further down gets room for its details as well.
+        const opened = rows.slice(count).find(row => row.classList.contains('selected'));
+        if (opened) height += opened.querySelector('.details-panel')?.offsetHeight || 0;
+        listEl.style.maxHeight = `${height}px`;
     }
 
     render() {
@@ -8606,6 +8685,7 @@ class HaParcelCard extends HTMLElement {
         this._bindAddParcelEvents(this.shadowRoot.querySelector('.add-parcel-container'));
         this._lastHiddenParcelsHtml = null;
         this._updateHiddenParcels(this.getData());
+        this._watchListHeight();
         this.updateAnimation(displayed);
     }
 }
@@ -8714,6 +8794,17 @@ class HaParcelCardEditor extends LitElement {
             value = parseInt(value, 10);
             // A cleared field while typing: keep the old value instead of saving NaN.
             if (!Number.isFinite(value) || value < 1) return;
+        }
+        if (field === 'visible_parcels') {
+            // Empty is a real choice here: back to the standard height.
+            value = parseInt(value, 10);
+            if (!Number.isFinite(value) || value < 0) {
+                const { visible_parcels, ...rest } = this._config;
+                void visible_parcels;
+                this._config = rest;
+                this._emit();
+                return;
+            }
         }
         if (new Set(['show_delivered','show_sent','show_letters','show_animation','show_header','show_placeholder','show_tracking_link','show_add_parcel','show_raw_status','group_by_carrier','show_extra_info_button','show_raw_data_button','show_remove_button','show_contents','show_sender_with_custom_name']).has(field))
             value = !!(ev.target?.checked ?? value);
@@ -9597,6 +9688,12 @@ class HaParcelCardEditor extends LitElement {
                         <label for="ha-days-input">${this._t('label_days_back')}</label>
                         <input id="ha-days-input" type="number" .value=${String(this._config.days_back || 90)}
                             min="1" max="365" data-field="days_back" @input=${this._changed} />
+                    </div>
+                    <div class="plain-field">
+                        <label for="ha-visible-input">${this._t('label_visible_parcels')}</label>
+                        <input id="ha-visible-input" type="number" .value=${String(this._config.visible_parcels ?? '')}
+                            min="0" max="100" data-field="visible_parcels" @input=${this._changed} />
+                        <div class="helper-text">${this._t('visible_parcels_help')}</div>
                     </div>
                 </details>
 

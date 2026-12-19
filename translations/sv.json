@@ -69,6 +69,8 @@
     "section_basic": "Grundinställningar",
     "label_card_title": "Kortets titel",
     "label_days_back": "Antal dagar att visa leveranshistorik",
+    "label_visible_parcels": "Antal synliga paket",
+    "visible_parcels_help": "Hur många paket som syns samtidigt; rulla i listan för att se resten. Lämna tomt för standardhöjden (cirka 4) eller ange 0 för att alltid visa alla paket.",
     "section_carriers": "Transportörer",
     "btn_add_carrier": "+ Lägg till transportör",
     "section_layout": "Layoutordning",

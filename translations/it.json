@@ -69,6 +69,8 @@
     "section_basic": "Impostazioni di base",
     "label_card_title": "Titolo della scheda",
     "label_days_back": "Giorni di cronologia consegne da mostrare",
+    "label_visible_parcels": "Numero di pacchi visibili",
+    "visible_parcels_help": "Quanti pacchi sono visibili contemporaneamente; scorri l'elenco per vedere gli altri. Lascia vuoto per l'altezza standard (circa 4) o inserisci 0 per mostrare sempre tutti i pacchi.",
     "section_carriers": "Corrieri",
     "btn_add_carrier": "+ Aggiungi corriere",
     "section_layout": "Ordine del layout",

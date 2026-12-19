@@ -69,6 +69,8 @@
     "section_basic": "Grundlæggende indstillinger",
     "label_card_title": "Kortets titel",
     "label_days_back": "Antal dage der vises leveringshistorik for",
+    "label_visible_parcels": "Antal synlige pakker",
+    "visible_parcels_help": "Hvor mange pakker der er synlige ad gangen; rul i listen for at se resten. Lad feltet være tomt for standardhøjden (ca. 4), eller skriv 0 for altid at vise alle pakker.",
     "section_carriers": "Transportører",
     "btn_add_carrier": "+ Tilføj transportør",
     "section_layout": "Layoutrækkefølge",

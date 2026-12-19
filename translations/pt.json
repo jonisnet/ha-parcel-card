@@ -69,6 +69,8 @@
     "section_basic": "Definições básicas",
     "label_card_title": "Título do cartão",
     "label_days_back": "Número de dias de histórico de entregas a mostrar",
+    "label_visible_parcels": "Número de encomendas visíveis",
+    "visible_parcels_help": "Quantas encomendas são visíveis ao mesmo tempo; desloque a lista para ver as restantes. Deixe vazio para a altura padrão (cerca de 4) ou introduza 0 para mostrar sempre todas as encomendas.",
     "section_carriers": "Transportadoras",
     "btn_add_carrier": "+ Adicionar transportadora",
     "section_layout": "Ordem do layout",

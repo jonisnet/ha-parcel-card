@@ -69,6 +69,8 @@
     "section_basic": "Ustawienia podstawowe",
     "label_card_title": "Tytuł karty",
     "label_days_back": "Liczba dni historii dostaw do pokazania",
+    "label_visible_parcels": "Liczba widocznych paczek",
+    "visible_parcels_help": "Ile paczek widać jednocześnie; przewiń listę, aby zobaczyć pozostałe. Pozostaw puste, aby użyć standardowej wysokości (około 4), lub wpisz 0, aby zawsze pokazywać wszystkie paczki.",
     "section_carriers": "Przewoźnicy",
     "btn_add_carrier": "+ Dodaj przewoźnika",
     "section_layout": "Kolejność układu",
