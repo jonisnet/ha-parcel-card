@@ -62,7 +62,7 @@ Install the integration for each carrier you use **before** adding the card. All
 | ----- | --------- | ----------- |
 | **PostNL** | `postnl` | [ha-parcel-integrations/ha-postnl](https://github.com/ha-parcel-integrations/ha-postnl) ≥ 4.0.0 |
 
-ha-postnl can also follow tracking codes without an account, with one entry per postcode (in the first ha-postnl release after 5.0.3). With such an entry, the card offers **Add parcel** and **Remove from Home Assistant** for PostNL. Set the carrier's account to that entry's postcode, for example `2000` for `sensor.postnl_2000_incoming_parcels`; an account carrier works too when you have a single postcode entry.
+ha-postnl can also follow tracking codes without an account, with one entry per postcode (from ha-postnl 5.1.0: choose **Tracking codes** when adding the integration). With such an entry, the card offers **Add parcel** and **Remove from Home Assistant** for PostNL. Set the carrier's account to that entry's postcode, for example `2000` for `sensor.postnl_2000_incoming_parcels`; an account carrier works too when you have a single postcode entry.
 
 !!! warning "PostNL (<v4.x) and PostNL (ArjenBos) are no longer supported"
     As announced ahead of this release, the older `postnl` (ha-postnl ≤ 3.x) and `postnl_legacy`
@@ -73,7 +73,7 @@ ha-postnl can also follow tracking codes without an account, with one entry per 
 
 ### Every other carrier
 
-The other 96 carriers — DHL, DPD, UPS, FedEx, USPS, GLS, bpost, La Poste, Evri and the rest — are listed with a link to their integration under **[Carrier types](card/configuration.md#carrier-types)**, together with what each one supports (Sent tab, letters, "Add parcel").
+The other 97 carriers — DHL, DPD, UPS, FedEx, USPS, GLS, bpost, La Poste, Evri and the rest — are listed with a link to their integration under **[Carrier types](card/configuration.md#carrier-types)**, together with what each one supports (Sent tab, letters, "Add parcel").
 
 Roughly, they come in three kinds:
 
@@ -101,9 +101,9 @@ served by Home Assistant 2026.3 and newer; older versions use a copy kept in thi
 Registered and Delivered intentionally have no logo. If an older PHU installation lacks a
 mapped icon, the scene retains its image fallback.
 
-All 97 carrier mappings were checked on 17 December 2026 against the published
+All 98 carrier mappings were checked on 19 December 2026 against the published
 [custom-brand-icons 2026.10.3 release](https://github.com/elax46/custom-brand-icons/releases/tag/2026.10.3)
-and its `dist/custom-brand-icons.js` (on 7 November also against release 2026.11.1). Release 2026.12.1 has no icons yet for Danske Fragtmænd, Meest, XLCourier, Overseas Express, Express One, Equick and Instabox. These 41 carrier types have released icons:
+and its `dist/custom-brand-icons.js` (on 7 November also against release 2026.11.1). Release 2026.12.1 has no icons yet for Danske Fragtmænd, Meest, XLCourier, Overseas Express, Express One, Equick, Instabox and YunExpress. These 41 carrier types have released icons:
 
 | Carrier | PHU icon |
 | ------- | -------- |
@@ -149,7 +149,7 @@ and its `dist/custom-brand-icons.js` (on 7 November also against release 2026.11
 | Poczta Polska | `phu:pocztapolska` |
 | Omniva | `phu:omniva` |
 
-The other 56 carriers use their existing logo in the scenes. Custom carriers use their
+The other 57 carriers use their existing logo in the scenes. Custom carriers use their
 configured logo, or a plain brand-colour panel without text. Outside the SVG illustrations,
 unmapped carriers keep the generic `mdi:package-variant-closed` icon. No local PR icons are
 used or required. Pale PHU logo colours are darkened automatically for at least 3:1 contrast

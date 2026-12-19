@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.0.11] — 2026-12-19
+
+### Added
+
+- **YunExpress** — new carrier from the ha-parcel-integrations family: cross-border parcels from
+  China, handed to a local carrier at the destination. Code based, with "Add parcel" and
+  "Remove from Home Assistant". The card now supports 98 carriers.
+
+### Documentation
+
+- **PostNL tracking codes** — the installation page names the ha-postnl release that brings them:
+  5.1.0. With a **Tracking codes** entry, the card shows "Add parcel" for PostNL.
+
 ## [2.0.10] — 2026-12-17
 
 ### Added

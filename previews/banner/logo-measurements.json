@@ -3201,6 +3201,39 @@
         0
       ],
       "appIcon": true
+    },
+    {
+      "type": "yunexpress",
+      "file": "images/yunexpress/yunexpress-logo.png",
+      "sha256": "925fc1c98b76599898e06bca9afdb467d93b6ef4eb9686b868114b3af73b3053",
+      "sampledSize": [
+        768,
+        768
+      ],
+      "alphaBounds": {
+        "x": 0,
+        "y": 0,
+        "right": 768,
+        "bottom": 768,
+        "count": 589824
+      },
+      "inkBounds": {
+        "x": 0,
+        "y": 0,
+        "right": 768,
+        "bottom": 768,
+        "count": 534561
+      },
+      "normalized": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        0.90631,
+        0
+      ],
+      "appIcon": true
     }
   ]
 }

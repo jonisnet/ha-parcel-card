@@ -87,7 +87,7 @@ window.HAParcelCard.getSelectValue = window.HAParcelCard.getSelectValue || ((ev,
 
 (async () => {
 const { LitElement, html, css } = await window.HAParcelCard.whenLit();
-const CARD_VERSION = 'v2.0.10';
+const CARD_VERSION = 'v2.0.11';
 console.info(`%c HA-PARCEL-CARD %c ${CARD_VERSION} `, 'color: white; background: #ed8c00; font-weight: bold;', 'color: #ed8c00; background: white; font-weight: bold;');
 
 const DEFAULT_CARRIER_ICON = 'mdi:package-variant-closed';
@@ -4196,6 +4196,7 @@ const IMG = {
     express_one: `${REPO_BASE}/express_one`,
     equick: `${REPO_BASE}/equick`,
     instabox: `${REPO_BASE}/instabox`,
+    yunexpress: `${REPO_BASE}/yunexpress`,
 };
 
 // Points at the ha-parcel-integrations org, not the individual maintainers' personal repos
@@ -4302,6 +4303,7 @@ const CARRIER_REPO_URLS = {
     express_one: 'https://github.com/ha-parcel-integrations/ha-express-one',
     equick: 'https://github.com/ha-parcel-integrations/ha-equick',
     instabox: 'https://github.com/ha-parcel-integrations/ha-instabox',
+    yunexpress: 'https://github.com/ha-parcel-integrations/ha-yunexpress',
 };
 
 // Static steps are rendered inline from the shared scene templates below.
@@ -4522,6 +4524,7 @@ const CARRIER_ASSETS = {
     express_one:           { logo: `${IMG.express_one}/express_one-logo.png?raw=true`, logo_is_icon: true },
     equick:                { logo: `${IMG.equick}/equick-logo.png?raw=true`, logo_is_icon: true },
     instabox:              { logo: `${IMG.instabox}/instabox-logo.png?raw=true`, logo_is_icon: true },
+    yunexpress:            { logo: `${IMG.yunexpress}/yunexpress-logo.png?raw=true`, logo_is_icon: true },
     custom: { logo: null, van: null, banner: null }
 };
 
@@ -4870,6 +4873,11 @@ const CARRIER_PRESETS = {
     // pixel-sampled from the integration's brand icon (#ff3e3e).
     instabox:     { label: 'Instabox',                   icon: 'mdi:package-variant-closed', color: '#ff3e3e', schema: 'canonical',     supports_letters: false, supports_outgoing: true,  sensor_slug: 'instabox',
                     track_parcel_service: { domain: 'instabox', field: 'tracking_code', supports_postal_code: false } },
+    // YunExpress: cross-border parcels from China, handed to a local carrier at the destination.
+    // Code based, no account (sensor.yunexpress_*). Sends no delivery window, dimensions or
+    // sender. Brand colour pixel-sampled from the integration's brand icon (#2b9a9a). Incoming only.
+    yunexpress:   { label: 'YunExpress',                 icon: 'mdi:package-variant-closed', color: '#2b9a9a', schema: 'canonical',     supports_letters: false, supports_outgoing: false, sensor_slug: 'yunexpress',
+                    track_parcel_service: { domain: 'yunexpress', field: 'tracking_code', supports_postal_code: false } },
     custom:       { label: 'Custom',                     icon: 'mdi:package-variant-closed', color: '#ed8c00', schema: 'canonical',     supports_letters: false, sensor_slug: null     }
 };
 
@@ -5291,6 +5299,7 @@ const GENERIC_ACCOUNT_HELP = {
     postnl: 'hub_account_help',
     equick: 'no_account_help',
     instabox: 'codes_hub_account_help',
+    yunexpress: 'no_account_help',
     budbee: 'optional_account_help',
     mondial_relay: 'hub_account_help',
     hermes: 'optional_account_help',
@@ -5522,6 +5531,7 @@ const BANNER_LOGO_METRICS = Object.freeze({
     express_one: [0.06901,0.23307,0.86328,0.53125,1.625,0.64432,0],
     equick: [0,0,1,1,1,0.94673,0.92871],
     instabox: [0,0,1,1,1,0.86672,0],
+    yunexpress: [0,0,1,1,1,0.90631,0],
 });
 // GENERATED:BANNER_LOGO_METRICS:END
 

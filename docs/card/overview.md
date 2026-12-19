@@ -1,6 +1,6 @@
 # HA Parcel Card
 
-A multi-carrier parcel tracking card for Home Assistant. Track parcels from all 97 carriers of the [ha-parcel-integrations](https://github.com/ha-parcel-integrations) family — PostNL, DHL, DPD, UPS, FedEx, USPS, GLS, bpost, La Poste, Evri and many more — in a single unified view, with support for letterbox mail images.
+A multi-carrier parcel tracking card for Home Assistant. Track parcels from all 98 carriers of the [ha-parcel-integrations](https://github.com/ha-parcel-integrations) family — PostNL, DHL, DPD, UPS, FedEx, USPS, GLS, bpost, La Poste, Evri and many more — in a single unified view, with support for letterbox mail images.
 
 !!! note
     This card was created for the visual editor in Home Assistant. It is possible that the documentation is not complete for all features.
@@ -19,7 +19,7 @@ Every supported carrier, with its integration and what it supports, is listed un
 
 ### :package: Parcel tracking
 
-- **Multi-carrier** — any of the 97 supported carriers side by side; add the same carrier multiple times for multiple accounts or hubs
+- **Multi-carrier** — any of the 98 supported carriers side by side; add the same carrier multiple times for multiple accounts or hubs
 - **Automatic sensor names** — enter only the account name; the card builds all sensor entity IDs automatically, for both known naming schemes
 - **Four tabs** — In Transit · Delivered · Sent · Letters
 - **Split sections** — both Sent and Letters are split into *Still to be delivered* and *Delivered*

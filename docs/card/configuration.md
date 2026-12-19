@@ -179,6 +179,7 @@ Normally the card generates sensor entity IDs automatically from `type` and `use
 | `usps` | USPS | [ha-parcel-integrations/ha-usps](https://github.com/ha-parcel-integrations/ha-usps) | ✅ | — | ✅ |
 | `vinted_go` | Vinted Go | [ha-parcel-integrations/ha-vinted-go](https://github.com/ha-parcel-integrations/ha-vinted-go) | — | ✅ | — |
 | `xlcourier` | XLCourier | [ha-parcel-integrations/ha-xlcourier](https://github.com/ha-parcel-integrations/ha-xlcourier) | — | — | ✅ |
+| `yunexpress` | YunExpress | [ha-parcel-integrations/ha-yunexpress](https://github.com/ha-parcel-integrations/ha-yunexpress) | — | — | ✅ |
 | `custom` | Custom | any integration following [the contract](../contract.md) | — | ✅ | — |
 
 !!! note "PostNL (<v4.x) and PostNL (ArjenBos) removed"
