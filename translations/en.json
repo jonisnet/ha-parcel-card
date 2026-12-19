@@ -67,7 +67,7 @@
     "label_card_title": "Card title",
     "label_days_back": "Days to show delivery history",
     "label_visible_parcels": "Number of visible parcels",
-    "visible_parcels_help": "How many parcels are visible at once; scroll the list for the rest. Leave empty for the standard height (about 4), or enter 0 to always show all parcels.",
+    "visible_parcels_help": "How many parcels are visible at once; scroll the list for the rest. Leave empty to adjust automatically to the screen (about 4 on a phone, more on larger screens), or enter 0 to always show all parcels.",
     "section_carriers": "Carriers",
     "btn_add_carrier": "+ Add carrier",
     "section_layout": "Layout Order",

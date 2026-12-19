@@ -70,7 +70,7 @@
     "label_card_title": "Korttittel",
     "label_days_back": "Antall dager leveringshistorikk skal vises",
     "label_visible_parcels": "Antall synlige pakker",
-    "visible_parcels_help": "Hvor mange pakker som er synlige samtidig; rull i listen for å se resten. La feltet stå tomt for standardhøyden (omtrent 4), eller skriv 0 for alltid å vise alle pakker.",
+    "visible_parcels_help": "Hvor mange pakker som er synlige samtidig; rull i listen for å se resten. La feltet stå tomt for automatisk tilpasning til skjermen (omtrent 4 på en telefon, flere på større skjermer), eller skriv 0 for alltid å vise alle pakker.",
     "section_carriers": "Transportører",
     "btn_add_carrier": "+ Legg til transportør",
     "section_layout": "Layoutrekkefølge",

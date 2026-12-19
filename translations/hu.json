@@ -70,7 +70,7 @@
     "label_card_title": "Kártya címe",
     "label_days_back": "Kézbesítési előzmény napjai",
     "label_visible_parcels": "Látható csomagok száma",
-    "visible_parcels_help": "Hány csomag látszik egyszerre; a többihez görgesd a listát. Hagyd üresen a szokásos magassághoz (körülbelül 4), vagy írj be 0-t, hogy mindig minden csomag látszódjon.",
+    "visible_parcels_help": "Hány csomag látszik egyszerre; a többihez görgesd a listát. Hagyd üresen, hogy automatikusan igazodjon a képernyőhöz (telefonon körülbelül 4, nagyobb képernyőn több), vagy írj be 0-t, hogy mindig minden csomag látszódjon.",
     "section_carriers": "Szolgáltatók",
     "btn_add_carrier": "+ Szolgáltató hozzáadása",
     "section_layout": "Elrendezés sorrendje",

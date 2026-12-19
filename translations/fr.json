@@ -70,7 +70,7 @@
     "label_card_title": "Titre de la carte",
     "label_days_back": "Nombre de jours d'historique de livraison",
     "label_visible_parcels": "Nombre de colis visibles",
-    "visible_parcels_help": "Nombre de colis visibles à la fois ; faites défiler la liste pour voir les autres. Laissez vide pour la hauteur standard (environ 4) ou saisissez 0 pour toujours afficher tous les colis.",
+    "visible_parcels_help": "Nombre de colis visibles à la fois ; faites défiler la liste pour voir les autres. Laissez vide pour l'adapter automatiquement à l'écran (environ 4 sur un téléphone, plus sur les grands écrans) ou saisissez 0 pour toujours afficher tous les colis.",
     "section_carriers": "Transporteurs",
     "btn_add_carrier": "+ Ajouter un transporteur",
     "section_layout": "Ordre de la mise en page",

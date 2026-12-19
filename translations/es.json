@@ -70,7 +70,7 @@
     "label_card_title": "Título de la tarjeta",
     "label_days_back": "Días de historial de entregas a mostrar",
     "label_visible_parcels": "Número de paquetes visibles",
-    "visible_parcels_help": "Cuántos paquetes se ven a la vez; desplázate por la lista para ver el resto. Déjalo vacío para la altura estándar (unos 4) o escribe 0 para mostrar siempre todos los paquetes.",
+    "visible_parcels_help": "Cuántos paquetes se ven a la vez; desplázate por la lista para ver el resto. Déjalo vacío para ajustarlo automáticamente a la pantalla (unos 4 en un teléfono, más en pantallas grandes) o escribe 0 para mostrar siempre todos los paquetes.",
     "section_carriers": "Transportistas",
     "btn_add_carrier": "+ Añadir transportista",
     "section_layout": "Orden del diseño",

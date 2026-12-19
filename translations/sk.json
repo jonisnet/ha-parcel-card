@@ -70,7 +70,7 @@
     "label_card_title": "Názov karty",
     "label_days_back": "Počet dní histórie doručenia",
     "label_visible_parcels": "Počet viditeľných zásielok",
-    "visible_parcels_help": "Koľko zásielok je vidieť naraz; ostatné zobrazíte posúvaním zoznamu. Nechajte prázdne pre štandardnú výšku (asi 4) alebo zadajte 0, aby sa vždy zobrazili všetky zásielky.",
+    "visible_parcels_help": "Koľko zásielok je vidieť naraz; ostatné zobrazíte posúvaním zoznamu. Nechajte prázdne pre automatické prispôsobenie obrazovke (asi 4 na telefóne, viac na väčších obrazovkách) alebo zadajte 0, aby sa vždy zobrazili všetky zásielky.",
     "section_carriers": "Dopravcovia",
     "btn_add_carrier": "+ Pridať dopravcu",
     "section_layout": "Poradie rozloženia",

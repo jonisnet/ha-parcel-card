@@ -70,7 +70,7 @@
     "label_card_title": "Kortin otsikko",
     "label_days_back": "Toimitushistorian näyttöpäivien määrä",
     "label_visible_parcels": "Näkyvien pakettien määrä",
-    "visible_parcels_help": "Kuinka monta pakettia näkyy kerralla; vieritä luetteloa nähdäksesi loput. Jätä tyhjäksi, jos haluat vakiokorkeuden (noin 4), tai anna 0, jos haluat aina näyttää kaikki paketit.",
+    "visible_parcels_help": "Kuinka monta pakettia näkyy kerralla; vieritä luetteloa nähdäksesi loput. Jätä tyhjäksi, jos haluat määrän mukautuvan näyttöön automaattisesti (puhelimessa noin 4, suuremmilla näytöillä enemmän), tai anna 0, jos haluat aina näyttää kaikki paketit.",
     "section_carriers": "Kuljetusyhtiöt",
     "btn_add_carrier": "+ Lisää kuljetusyhtiö",
     "section_layout": "Asettelujärjestys",

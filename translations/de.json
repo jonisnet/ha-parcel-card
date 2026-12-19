@@ -70,7 +70,7 @@
     "label_card_title": "Kartentitel",
     "label_days_back": "Anzahl Tage Zustellverlauf",
     "label_visible_parcels": "Anzahl sichtbarer Pakete",
-    "visible_parcels_help": "Wie viele Pakete gleichzeitig sichtbar sind; für den Rest in der Liste scrollen. Leer lassen für die Standardhöhe (etwa 4) oder 0 eingeben, um immer alle Pakete zu zeigen.",
+    "visible_parcels_help": "Wie viele Pakete gleichzeitig sichtbar sind; für den Rest in der Liste scrollen. Leer lassen, um die Anzahl automatisch an den Bildschirm anzupassen (etwa 4 auf dem Handy, mehr auf größeren Bildschirmen), oder 0 eingeben, um immer alle Pakete zu zeigen.",
     "section_carriers": "Zustelldienste",
     "btn_add_carrier": "+ Zustelldienst hinzufügen",
     "section_layout": "Layout-Reihenfolge",

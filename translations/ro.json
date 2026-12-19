@@ -70,7 +70,7 @@
     "label_card_title": "Titlul cardului",
     "label_days_back": "Zile de afișat din istoricul livrărilor",
     "label_visible_parcels": "Numărul de colete vizibile",
-    "visible_parcels_help": "Câte colete sunt vizibile simultan; derulează lista pentru restul. Lasă gol pentru înălțimea standard (aproximativ 4) sau introdu 0 pentru a afișa mereu toate coletele.",
+    "visible_parcels_help": "Câte colete sunt vizibile simultan; derulează lista pentru restul. Lasă gol pentru adaptare automată la ecran (aproximativ 4 pe telefon, mai multe pe ecrane mai mari) sau introdu 0 pentru a afișa mereu toate coletele.",
     "section_carriers": "Curieri",
     "btn_add_carrier": "+ Adaugă curier",
     "section_layout": "Ordinea aspectului",

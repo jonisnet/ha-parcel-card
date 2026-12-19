@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.0.13] — 2026-12-19
+
+### Changed
+
+- **The parcel list adapts to the screen** — on tablets and computers the list now uses up to 60%
+  of the window height, so a larger screen shows more parcels by itself. Phones keep the height
+  they had. A number set under **Number of visible parcels** (`visible_parcels`) still wins.
+
 ## [2.0.12] — 2026-12-19
 
 ### Added

@@ -67,7 +67,7 @@
     "label_card_title": "Kaartnaam",
     "label_days_back": "Aantal dagen geschiedenis (bezorgd)",
     "label_visible_parcels": "Aantal zichtbare pakketten",
-    "visible_parcels_help": "Hoeveel pakketten je tegelijk ziet; voor de rest scrol je in de lijst. Laat leeg voor de standaardhoogte (ongeveer 4) of vul 0 in om altijd alle pakketten te tonen.",
+    "visible_parcels_help": "Hoeveel pakketten je tegelijk ziet; voor de rest scrol je in de lijst. Laat leeg om het automatisch aan het scherm aan te passen (ongeveer 4 op een telefoon, meer op grotere schermen) of vul 0 in om altijd alle pakketten te tonen.",
     "section_carriers": "Carriers",
     "btn_add_carrier": "+ Carrier toevoegen",
     "section_layout": "Layout Volgorde",
